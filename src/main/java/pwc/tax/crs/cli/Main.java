@@ -1,35 +1,59 @@
 package pwc.tax.crs.cli;
 
-public class Main {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Main.class);
-    private static final java.lang.String FILE_PATH = "sn.txt";
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import org.apache.commons.io.FileUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import pwc.tax.crs.cli.dto.CrsResult;
+import pwc.tax.crs.cli.enums.CrsAccountType;
+import pwc.tax.crs.cli.utils.CRSUtil;
 
-    public static void main(java.lang.String[] args) throws java.io.IOException {
+/**
+ * CRS CLI 启动类：读取目录中的 Excel 文件并批量生成 XML。
+ */
+public class Main {
+    private static final Logger log = LoggerFactory.getLogger(Main.class);
+    private static final String SERIAL_NUMBER_FILE_PATH = "sn.txt";
+
+    public static void main(String[] args) throws IOException {
         if (args.length != 2) {
             System.out.println("Usage: java Main <type> <directory>");
             return;
         }
-        java.lang.String type = args[0];
-        java.lang.String directory = args[1];
-        if (!isValidType(type)) {
+
+        String accountTypeArg = args[0];
+        String sourceDirectoryPath = args[1];
+        if (!isValidType(accountTypeArg)) {
             System.out.println("Invalid type. Only 'PERSON', 'ORG', and 'ORG_NO_PERSON' are supported.");
             return;
         }
-        java.io.File file = new java.io.File(directory);
-        if (!file.exists()) {
-            System.out.println("Directory does not exist:" + directory);
+
+        File sourceDirectory = new File(sourceDirectoryPath);
+        if (!sourceDirectory.exists()) {
+            System.out.println("Directory does not exist:" + sourceDirectoryPath);
             return;
         }
-        java.io.File outDir = new java.io.File(file, "out");
-        if (!outDir.exists()) {
-            outDir.mkdir();
+
+        File outputDirectory = new File(sourceDirectory, "out");
+        if (!outputDirectory.exists()) {
+            outputDirectory.mkdir();
         }
-        printXlsxFilesInDirectory(directory, type, outDir);
+
+        processXlsxFiles(sourceDirectoryPath, accountTypeArg, outputDirectory);
     }
 
-    private static boolean isValidType(java.lang.String type) {
-        java.lang.String[] validTypes = new java.lang.String[]{"PERSON", "ORG", "ORG_NO_PERSON"};
-        for (java.lang.String validType : validTypes) {
+    private static boolean isValidType(String type) {
+        String[] validTypes = new String[]{"PERSON", "ORG", "ORG_NO_PERSON"};
+        for (String validType : validTypes) {
             if (validType.equals(type)) {
                 return true;
             }
@@ -37,51 +61,53 @@ public class Main {
         return false;
     }
 
-    private static int extractYear(java.lang.String dateString) {
-        java.time.LocalDate date = java.time.LocalDate.parse(dateString);
-        return date.getYear();
-    }
+    /**
+     * 遍历目录下全部 xlsx 文件，按顺序生成 xml 并更新流水号。
+     */
+    private static void processXlsxFiles(String directoryPath, String accountType, File outputDirectory) throws IOException {
+        CrsAccountType crsAccountType = CrsAccountType.valueOf(accountType);
+        File directory = new File(directoryPath);
+        File[] excelFiles = directory.listFiles((dir, name) -> name.endsWith(".xlsx"));
 
-    private static void printXlsxFilesInDirectory(java.lang.String directory, java.lang.String t, java.io.File outDir) throws java.io.IOException {
-        pwc.tax.crs.cli.enums.CrsAccountType type = pwc.tax.crs.cli.enums.CrsAccountType.valueOf(t);
-        java.io.File dir = new java.io.File(directory);
-        java.io.File[] files = dir.listFiles((dir1, name) -> name.endsWith(".xlsx"));
-        int sn = getExecutionCount();
-        if (files == null) {
+        int currentSerialNumber = getExecutionCount();
+        if (excelFiles == null) {
             return;
         }
-        for (java.io.File file : files) {
-            log.info("Processing {}", file.getName());
-            try (java.io.InputStream inputStream = java.nio.file.Files.newInputStream(file.toPath())) {
-                pwc.tax.crs.cli.dto.CrsResult res = pwc.tax.crs.cli.utils.CRSUtil.buildXml(inputStream, type, sn);
-                java.io.File targetFile = new java.io.File(outDir, res.getMessageRefId() + ".xml");
-                org.apache.commons.io.FileUtils.writeStringToFile(targetFile, res.getXml(), java.nio.charset.StandardCharsets.UTF_8);
-                sn++;
+
+        for (File excelFile : excelFiles) {
+            log.info("Processing {}", excelFile.getName());
+            try (InputStream inputStream = Files.newInputStream(excelFile.toPath())) {
+                CrsResult result = CRSUtil.buildXml(inputStream, crsAccountType, currentSerialNumber);
+                File targetXmlFile = new File(outputDirectory, result.getMessageRefId() + ".xml");
+                FileUtils.writeStringToFile(targetXmlFile, result.getXml(), StandardCharsets.UTF_8);
+                currentSerialNumber++;
             }
         }
-        log.info("Final sn:{}", sn);
-        saveExecutionCount(sn);
+
+        log.info("Final sn:{}", currentSerialNumber);
+        saveExecutionCount(currentSerialNumber);
     }
 
     private static int getExecutionCount() {
         int count = 0;
-        try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader(FILE_PATH))) {
-            java.lang.String line = reader.readLine();
+        try (BufferedReader reader = new BufferedReader(new FileReader(SERIAL_NUMBER_FILE_PATH))) {
+            String line = reader.readLine();
             if (line != null) {
-                count = java.lang.Integer.parseInt(line);
+                count = Integer.parseInt(line);
             }
-        } catch (java.io.FileNotFoundException e) {
-        } catch (java.lang.Exception e) {
-            System.err.println("Failed to read execution count: " + e.getMessage());
+        } catch (FileNotFoundException ignored) {
+            // 首次运行时文件不存在，默认从 0 开始。
+        } catch (Exception exception) {
+            System.err.println("Failed to read execution count: " + exception.getMessage());
         }
         return count;
     }
 
     private static void saveExecutionCount(int count) {
-        try (java.io.BufferedWriter writer = new java.io.BufferedWriter(new java.io.FileWriter(FILE_PATH))) {
-            writer.write(java.lang.Integer.toString(count));
-        } catch (java.io.IOException e) {
-            System.err.println("Failed to save execution count: " + e.getMessage());
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(SERIAL_NUMBER_FILE_PATH))) {
+            writer.write(Integer.toString(count));
+        } catch (IOException exception) {
+            System.err.println("Failed to save execution count: " + exception.getMessage());
         }
     }
 }

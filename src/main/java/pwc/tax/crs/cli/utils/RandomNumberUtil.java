@@ -1,45 +1,57 @@
 package pwc.tax.crs.cli.utils;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.HashSet;
+import java.util.Random;
+import java.util.Set;
+
+/**
+ * 随机号生成工具：通过本地文件避免重复。
+ */
 public class RandomNumberUtil {
-    private static final int NUMBER_LENGTH = 9;
-    private static final int MAX_NUMBER = (int) java.lang.Math.pow(10.0d, 9.0d);
-    private static final java.util.Random random = new java.util.Random();
-    private static final java.lang.String FILE_PATH = "generated_numbers.txt";
-    private static java.util.Set<java.lang.Integer> generatedNumbers = loadGeneratedNumbersFromFile();
+    private static final int MAX_NUMBER = (int) Math.pow(10.0d, 9.0d);
+    private static final Random RANDOM = new Random();
+    private static final String GENERATED_NUMBER_FILE_PATH = "generated_numbers.txt";
+    private static final Set<Integer> generatedNumbers = loadGeneratedNumbersFromFile();
 
     public static int generateUniqueRandomNumber() {
-        int number = random.nextInt(MAX_NUMBER);
-        while (!isUnique(number)) {
-            number = random.nextInt(MAX_NUMBER);
+        int randomNumber = RANDOM.nextInt(MAX_NUMBER);
+        while (!isUnique(randomNumber)) {
+            randomNumber = RANDOM.nextInt(MAX_NUMBER);
         }
-        generatedNumbers.add(number);
-        saveGeneratedNumberToFile(number);
-        return number;
+
+        generatedNumbers.add(randomNumber);
+        saveGeneratedNumberToFile(randomNumber);
+        return randomNumber;
     }
 
     private static boolean isUnique(int number) {
         return !generatedNumbers.contains(number);
     }
 
-    private static java.util.Set<java.lang.Integer> loadGeneratedNumbersFromFile() {
-        java.util.Set<java.lang.Integer> numbers = new java.util.HashSet<>();
-        try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader(FILE_PATH))) {
-            java.lang.String line;
+    private static Set<Integer> loadGeneratedNumbersFromFile() {
+        Set<Integer> numbers = new HashSet<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(GENERATED_NUMBER_FILE_PATH))) {
+            String line;
             while ((line = reader.readLine()) != null) {
-                numbers.add(java.lang.Integer.parseInt(line));
+                numbers.add(Integer.parseInt(line));
             }
-        } catch (java.io.IOException e) {
-            System.err.println("Failed to load generated numbers from file: " + e.getMessage());
+        } catch (IOException exception) {
+            System.err.println("Failed to load generated numbers from file: " + exception.getMessage());
         }
         return numbers;
     }
 
     private static void saveGeneratedNumberToFile(int number) {
-        try (java.io.BufferedWriter writer = new java.io.BufferedWriter(new java.io.FileWriter(FILE_PATH, true))) {
-            writer.write(java.lang.Integer.toString(number));
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(GENERATED_NUMBER_FILE_PATH, true))) {
+            writer.write(Integer.toString(number));
             writer.newLine();
-        } catch (java.io.IOException e) {
-            System.err.println("Failed to save generated number to file: " + e.getMessage());
+        } catch (IOException exception) {
+            System.err.println("Failed to save generated number to file: " + exception.getMessage());
         }
     }
 }
