@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workbook>
+    <worksheet name="Header">
+        <section startRow="0" endRow="5"/>
+        <section startRow="6" endRow="6">
+            <mapping row="6" col="0">header.reportingId</mapping>
+            <mapping row="6" col="1">header.fiid</mapping>
+            <mapping row="6" col="2">header.reportingType</mapping>
+            <mapping row="6" col="3">header.reportingPeriod</mapping>
+            <mapping row="6" col="4">header.messageTypeIndic</mapping>
+            <mapping row="6" col="5">header.dueDiligenceInd</mapping>
+        </section>
+    </worksheet>
+    <worksheet name="Organisation-机构">
+        <section startRow="0" endRow="5"/>
+        <loop startRow="6" endRow="6" items="accountInfoList" var="accountInfo"
+              varType="pwc.tax.crs.cli.dto.CrsAccountInfoDto">
+            <section startRow="6" endRow="6">
+                <mapping row="6" col="1">accountInfo.accountNumber</mapping>
+                <mapping row="6" col="2">accountInfo.organisationNameEn</mapping>
+                <mapping row="6" col="3">accountInfo.organisationNameCn</mapping>
+                <mapping row="6" col="4">accountInfo.closedAccount</mapping>
+                <mapping row="6" col="5">accountInfo.selfCertification</mapping>
+                <mapping row="6" col="6">accountInfo.accountHolderType</mapping>
+                <mapping row="6" col="7">accountInfo.openningFiName</mapping>
+                <mapping row="6" col="8">accountInfo.accountBalance</mapping>
+                <mapping row="6" col="9">accountInfo.balanceCurrCode</mapping>
+                <mapping row="6" col="10">accountInfo.dividend</mapping>
+                <mapping row="6" col="11">accountInfo.dividendCurrCode</mapping>
+                <mapping row="6" col="12">accountInfo.interest</mapping>
+                <mapping row="6" col="13">accountInfo.interestCurrCode</mapping>
+                <mapping row="6" col="14">accountInfo.proceeds</mapping>
+                <mapping row="6" col="15">accountInfo.proceedsCurrCode</mapping>
+                <mapping row="6" col="16">accountInfo.others</mapping>
+                <mapping row="6" col="17">accountInfo.othersCurrCode</mapping>
+                <mapping row="6" col="18">accountInfo.legalAddressType</mapping>
+                <mapping row="6" col="19">accountInfo.countryCode</mapping>
+                <mapping row="6" col="20">accountInfo.cityEn</mapping>
+                <mapping row="6" col="21">accountInfo.street</mapping>
+                <mapping row="6" col="22">accountInfo.buildingIdentifier</mapping>
+                <mapping row="6" col="23">accountInfo.suiteIdentifier</mapping>
+                <mapping row="6" col="24">accountInfo.floorIdentifier</mapping>
+                <mapping row="6" col="25">accountInfo.districtName</mapping>
+                <mapping row="6" col="26">accountInfo.pob</mapping>
+                <mapping row="6" col="27">accountInfo.postCode</mapping>
+                <mapping row="6" col="28">accountInfo.countrySubentity</mapping>
+                <mapping row="6" col="29">accountInfo.addressFreeEn</mapping>
+                <mapping row="6" col="30">accountInfo.province</mapping>
+                <mapping row="6" col="31">accountInfo.cityCn</mapping>
+                <mapping row="6" col="32">accountInfo.districtNameCn</mapping>
+                <mapping row="6" col="33">accountInfo.postCodeCn</mapping>
+                <mapping row="6" col="34">accountInfo.addressFreeCn</mapping>
+                <mapping row="6" col="35">accountInfo.phoneNo</mapping>
+                <mapping row="6" col="36">accountInfo.resCountryCode1</mapping>
+                <mapping row="6" col="37">accountInfo.tin1</mapping>
+                <mapping row="6" col="38">accountInfo.resCountryCode2</mapping>
+                <mapping row="6" col="39">accountInfo.tin2</mapping>
+                <mapping row="6" col="40">accountInfo.resCountryCode3</mapping>
+                <mapping row="6" col="41">accountInfo.tin3</mapping>
+                <mapping row="6" col="42">accountInfo.explanation</mapping>
+            </section>
+            <loopbreakcondition>
+                <rowcheck offset="0">
+                    <cellcheck offset="0">备注：</cellcheck>
+                </rowcheck>
+            </loopbreakcondition>
+        </loop>
+    </worksheet>
+</workbook>

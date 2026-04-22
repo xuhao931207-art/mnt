@@ -1,0 +1,102 @@
+Manifest-Version: 1.0
+Implementation-Title: crs-cli
+Implementation-Version: 0.0.1-SNAPSHOT
+Built-By: Caiyuan C Luo
+Implementation-Vendor-Id: pwc.taxtech
+Class-Path: lib/jxls-reader-2.1.0.jar lib/commons-digester3-3.2-with-d
+ eps.jar lib/cglib-2.2.2.jar lib/asm-3.3.1.jar lib/commons-beanutils-1
+ .8.3.jar lib/commons-logging-1.1.1.jar lib/commons-jexl-2.1.1.jar lib
+ /slf4j-api-1.7.36.jar lib/jcl-over-slf4j-1.7.36.jar lib/common-0.0.1-
+ SNAPSHOT.jar lib/mail-1.4.7.jar lib/activation-1.1.jar lib/spring-boo
+ t-starter-web-2.7.14.jar lib/spring-boot-starter-2.7.14.jar lib/sprin
+ g-boot-2.7.14.jar lib/spring-boot-starter-logging-2.7.14.jar lib/logb
+ ack-classic-1.2.12.jar lib/logback-core-1.2.12.jar lib/log4j-to-slf4j
+ -2.17.2.jar lib/jul-to-slf4j-1.7.36.jar lib/jakarta.annotation-api-1.
+ 3.5.jar lib/snakeyaml-1.30.jar lib/spring-boot-starter-json-2.7.14.ja
+ r lib/jackson-datatype-jdk8-2.13.5.jar lib/jackson-datatype-jsr310-2.
+ 13.5.jar lib/jackson-module-parameter-names-2.13.5.jar lib/spring-boo
+ t-starter-tomcat-2.7.14.jar lib/tomcat-embed-core-9.0.78.jar lib/tomc
+ at-embed-websocket-9.0.78.jar lib/spring-web-5.3.29.jar lib/spring-be
+ ans-5.3.29.jar lib/spring-webmvc-5.3.29.jar lib/spring-context-5.3.29
+ .jar lib/byte-buddy-1.12.23.jar lib/spring-core-5.3.29.jar lib/spring
+ -jcl-5.3.29.jar lib/lombok-1.18.12.jar lib/poi-tl-1.12.1.jar lib/poi-
+ ooxml-5.2.2.jar lib/poi-ooxml-lite-5.2.2.jar lib/xmlbeans-5.0.3.jar l
+ ib/xml-apis-1.4.01.jar lib/commons-io-2.11.0.jar lib/curvesapi-1.07.j
+ ar lib/log4j-api-2.17.2.jar lib/batik-transcoder-1.14.jar lib/batik-a
+ nim-1.14.jar lib/batik-css-1.14.jar lib/batik-ext-1.14.jar lib/batik-
+ parser-1.14.jar lib/batik-svg-dom-1.14.jar lib/batik-awt-util-1.14.ja
+ r lib/xmlgraphics-commons-2.6.jar lib/batik-bridge-1.14.jar lib/batik
+ -script-1.14.jar lib/batik-dom-1.14.jar lib/batik-gvt-1.14.jar lib/ba
+ tik-shared-resources-1.14.jar lib/batik-svggen-1.14.jar lib/batik-uti
+ l-1.14.jar lib/batik-constants-1.14.jar lib/batik-i18n-1.14.jar lib/b
+ atik-xml-1.14.jar lib/xml-apis-ext-1.3.04.jar lib/batik-codec-1.14.ja
+ r lib/mybatis-plus-boot-starter-3.5.3.1.jar lib/mybatis-plus-3.5.3.1.
+ jar lib/mybatis-plus-extension-3.5.3.1.jar lib/mybatis-plus-core-3.5.
+ 3.1.jar lib/mybatis-plus-annotation-3.5.3.1.jar lib/jsqlparser-4.4.ja
+ r lib/mybatis-3.5.10.jar lib/mybatis-spring-2.0.7.jar lib/spring-boot
+ -autoconfigure-2.7.14.jar lib/spring-boot-starter-jdbc-2.7.14.jar lib
+ /HikariCP-4.0.3.jar lib/spring-jdbc-5.3.29.jar lib/mysql-connector-ja
+ va-8.0.19.jar lib/protobuf-java-3.6.1.jar lib/commons-collections4-4.
+ 4.jar lib/commons-lang3-3.13.0.jar lib/spring-boot-starter-validation
+ -2.7.14.jar lib/tomcat-embed-el-9.0.78.jar lib/hibernate-validator-6.
+ 2.5.Final.jar lib/jakarta.validation-api-2.0.2.jar lib/jboss-logging-
+ 3.4.3.Final.jar lib/spring-boot-starter-aop-2.7.14.jar lib/spring-aop
+ -5.3.29.jar lib/aspectjweaver-1.9.7.jar lib/jackson-databind-2.13.5.j
+ ar lib/jackson-annotations-2.13.5.jar lib/jackson-core-2.13.5.jar lib
+ /spring-expression-5.3.29.jar lib/hutool-all-5.7.22.jar lib/mapstruct
+ -1.5.5.Final.jar lib/mapstruct-processor-1.5.5.Final.jar lib/spring-b
+ oot-starter-security-2.7.14.jar lib/spring-security-config-5.7.10.jar
+  lib/spring-security-core-5.7.10.jar lib/spring-security-crypto-5.7.1
+ 0.jar lib/spring-security-web-5.7.10.jar lib/jjwt-0.9.1.jar lib/minio
+ -8.5.5.jar lib/simple-xml-safe-2.7.1.jar lib/guava-32.0.1-jre.jar lib
+ /failureaccess-1.0.1.jar lib/listenablefuture-9999.0-empty-to-avoid-c
+ onflict-with-guava.jar lib/jsr305-3.0.2.jar lib/checker-qual-3.33.0.j
+ ar lib/error_prone_annotations-2.18.0.jar lib/j2objc-annotations-2.8.
+ jar lib/okhttp-4.9.3.jar lib/okio-2.8.0.jar lib/kotlin-stdlib-common-
+ 1.6.21.jar lib/kotlin-stdlib-1.6.21.jar lib/annotations-13.0.jar lib/
+ bcprov-jdk18on-1.74.jar lib/commons-compress-1.23.0.jar lib/snappy-ja
+ va-1.1.10.1.jar lib/springfox-boot-starter-3.0.0.jar lib/springfox-oa
+ s-3.0.0.jar lib/swagger-annotations-2.1.2.jar lib/swagger-models-2.1.
+ 2.jar lib/springfox-spi-3.0.0.jar lib/springfox-schema-3.0.0.jar lib/
+ springfox-core-3.0.0.jar lib/springfox-spring-web-3.0.0.jar lib/class
+ graph-4.8.83.jar lib/springfox-spring-webmvc-3.0.0.jar lib/springfox-
+ spring-webflux-3.0.0.jar lib/springfox-swagger-common-3.0.0.jar lib/s
+ pringfox-data-rest-3.0.0.jar lib/springfox-bean-validators-3.0.0.jar 
+ lib/springfox-swagger2-3.0.0.jar lib/swagger-annotations-1.5.20.jar l
+ ib/swagger-models-1.5.20.jar lib/springfox-swagger-ui-3.0.0.jar lib/c
+ lassmate-1.5.1.jar lib/spring-plugin-core-2.0.0.RELEASE.jar lib/sprin
+ g-plugin-metadata-2.0.0.RELEASE.jar lib/fastjson-1.2.71.jar lib/sprin
+ g-boot-starter-data-elasticsearch-2.7.14.jar lib/spring-data-elastics
+ earch-4.4.14.jar lib/spring-tx-5.3.29.jar lib/spring-data-commons-2.7
+ .14.jar lib/elasticsearch-java-7.17.9.jar lib/parsson-1.0.0.jar lib/e
+ lasticsearch-rest-high-level-client-7.17.15.jar lib/elasticsearch-7.1
+ 7.11.jar lib/elasticsearch-core-7.17.11.jar lib/elasticsearch-secure-
+ sm-7.17.11.jar lib/elasticsearch-x-content-7.17.11.jar lib/jackson-da
+ taformat-smile-2.13.5.jar lib/jackson-dataformat-yaml-2.13.5.jar lib/
+ jackson-dataformat-cbor-2.13.5.jar lib/elasticsearch-geo-7.17.11.jar 
+ lib/elasticsearch-lz4-7.17.11.jar lib/lz4-java-1.8.0.jar lib/lucene-c
+ ore-8.11.1.jar lib/lucene-analyzers-common-8.11.1.jar lib/lucene-back
+ ward-codecs-8.11.1.jar lib/lucene-grouping-8.11.1.jar lib/lucene-high
+ lighter-8.11.1.jar lib/lucene-join-8.11.1.jar lib/lucene-memory-8.11.
+ 1.jar lib/lucene-misc-8.11.1.jar lib/lucene-queries-8.11.1.jar lib/lu
+ cene-queryparser-8.11.1.jar lib/lucene-sandbox-8.11.1.jar lib/lucene-
+ spatial3d-8.11.1.jar lib/lucene-suggest-8.11.1.jar lib/elasticsearch-
+ cli-7.17.11.jar lib/jopt-simple-5.0.2.jar lib/hppc-0.8.1.jar lib/joda
+ -time-2.10.10.jar lib/t-digest-3.2.jar lib/HdrHistogram-2.1.9.jar lib
+ /jna-5.10.0.jar lib/elasticsearch-plugin-classloader-7.17.11.jar lib/
+ elasticsearch-rest-client-7.17.11.jar lib/httpclient-4.5.14.jar lib/h
+ ttpcore-4.4.16.jar lib/httpasyncclient-4.1.5.jar lib/httpcore-nio-4.4
+ .16.jar lib/commons-codec-1.15.jar lib/mapper-extras-client-7.17.15.j
+ ar lib/parent-join-client-7.17.15.jar lib/aggs-matrix-stats-client-7.
+ 17.15.jar lib/rank-eval-client-7.17.15.jar lib/lang-mustache-client-7
+ .17.15.jar lib/compiler-0.9.6.jar lib/jakarta.json-api-2.0.1.jar lib/
+ jakarta.activation-api-2.0.1.jar lib/outlook-message-parser-1.10.0.ja
+ r lib/poi-5.2.2.jar lib/commons-math3-3.6.1.jar lib/SparseBitSet-1.2.
+ jar lib/poi-scratchpad-5.2.2.jar lib/jakarta.activation-1.2.2.jar lib
+ /rtf-to-html-1.0.0.jar
+Created-By: Apache Maven 3.8.6
+Build-Jdk: 1.8.0_402
+Implementation-URL: https://spring.io/projects/spring-boot/fs-app/crs-
+ cli
+Main-Class: pwc.tax.crs.cli.Main
+

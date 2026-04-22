@@ -1,0 +1,1622 @@
+Compiled from "CRSUtil.java"
+public class pwc.tax.crs.cli.utils.CRSUtil {
+  private static final org.slf4j.Logger log;
+
+  public pwc.tax.crs.cli.utils.CRSUtil();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+    LineNumberTable:
+      line 28: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lpwc/tax/crs/cli/utils/CRSUtil;
+
+  private static pwc.tax.crs.cli.dto.CRSMainDto extractAndBuildXml(java.io.InputStream, java.lang.String);
+    Code:
+       0: aconst_null
+       1: astore_2
+       2: aload_1
+       3: astore_3
+       4: iconst_m1
+       5: istore        4
+       7: aload_3
+       8: invokevirtual #2                  // Method java/lang/String.hashCode:()I
+      11: lookupswitch  { // 3
+            -991716523: 44
+                110308: 59
+             605974394: 74
+               default: 86
+          }
+      44: aload_3
+      45: ldc           #3                  // String person
+      47: invokevirtual #4                  // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      50: ifeq          86
+      53: iconst_0
+      54: istore        4
+      56: goto          86
+      59: aload_3
+      60: ldc           #5                  // String org
+      62: invokevirtual #4                  // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      65: ifeq          86
+      68: iconst_1
+      69: istore        4
+      71: goto          86
+      74: aload_3
+      75: ldc           #6                  // String orgNoPerson
+      77: invokevirtual #4                  // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      80: ifeq          86
+      83: iconst_2
+      84: istore        4
+      86: iload         4
+      88: tableswitch   { // 0 to 2
+                     0: 116
+                     1: 130
+                     2: 144
+               default: 158
+          }
+     116: ldc           #7                  // class pwc/tax/crs/cli/utils/CRSUtil
+     118: invokevirtual #8                  // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+     121: ldc           #9                  // String excel/person.xml
+     123: invokevirtual #10                 // Method java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+     126: astore_2
+     127: goto          168
+     130: ldc           #7                  // class pwc/tax/crs/cli/utils/CRSUtil
+     132: invokevirtual #8                  // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+     135: ldc           #11                 // String excel/org.xml
+     137: invokevirtual #10                 // Method java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+     140: astore_2
+     141: goto          168
+     144: ldc           #7                  // class pwc/tax/crs/cli/utils/CRSUtil
+     146: invokevirtual #8                  // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+     149: ldc           #12                 // String excel/orgNoPerson.xml
+     151: invokevirtual #10                 // Method java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+     154: astore_2
+     155: goto          168
+     158: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+     161: dup
+     162: ldc           #14                 // String invalid type
+     164: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+     167: athrow
+     168: aload_2
+     169: invokestatic  #16                 // Method org/jxls/reader/ReaderBuilder.buildFromXML:(Ljava/io/InputStream;)Lorg/jxls/reader/XLSReader;
+     172: astore_3
+     173: goto          201
+     176: astore        4
+     178: getstatic     #18                 // Field log:Lorg/slf4j/Logger;
+     181: aload         4
+     183: invokevirtual #19                 // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+     186: invokeinterface #20,  2           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+     191: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+     194: dup
+     195: ldc           #21                 // String excel解析失败
+     197: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+     200: athrow
+     201: invokestatic  #22                 // Method org/jxls/reader/ReaderConfig.getInstance:()Lorg/jxls/reader/ReaderConfig;
+     204: iconst_1
+     205: invokevirtual #23                 // Method org/jxls/reader/ReaderConfig.setSkipErrors:(Z)V
+     208: new           #24                 // class java/util/HashMap
+     211: dup
+     212: invokespecial #25                 // Method java/util/HashMap."<init>":()V
+     215: astore        4
+     217: new           #26                 // class java/util/ArrayList
+     220: dup
+     221: invokespecial #27                 // Method java/util/ArrayList."<init>":()V
+     224: astore        5
+     226: new           #26                 // class java/util/ArrayList
+     229: dup
+     230: invokespecial #27                 // Method java/util/ArrayList."<init>":()V
+     233: astore        6
+     235: aload         4
+     237: ldc           #28                 // String accountInfoHeaderList
+     239: aload         6
+     241: invokeinterface #29,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     246: pop
+     247: aload         4
+     249: ldc           #30                 // String accountInfoList
+     251: aload         5
+     253: invokeinterface #29,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     258: pop
+     259: new           #26                 // class java/util/ArrayList
+     262: dup
+     263: invokespecial #27                 // Method java/util/ArrayList."<init>":()V
+     266: astore        7
+     268: invokestatic  #31                 // Method pwc/tax/crs/cli/dto/CRSMainDto.builder:()Lpwc/tax/crs/cli/dto/CRSMainDto$CRSMainDtoBuilder;
+     271: aload         5
+     273: invokevirtual #32                 // Method pwc/tax/crs/cli/dto/CRSMainDto$CRSMainDtoBuilder.infoList:(Ljava/util/List;)Lpwc/tax/crs/cli/dto/CRSMainDto$CRSMainDtoBuilder;
+     276: aload         7
+     278: invokevirtual #33                 // Method pwc/tax/crs/cli/dto/CRSMainDto$CRSMainDtoBuilder.controllingPersonList:(Ljava/util/List;)Lpwc/tax/crs/cli/dto/CRSMainDto$CRSMainDtoBuilder;
+     281: invokevirtual #34                 // Method pwc/tax/crs/cli/dto/CRSMainDto$CRSMainDtoBuilder.build:()Lpwc/tax/crs/cli/dto/CRSMainDto;
+     284: astore        8
+     286: ldc           #5                  // String org
+     288: aload_1
+     289: invokevirtual #4                  // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     292: ifeq          307
+     295: aload         4
+     297: ldc           #35                 // String controllingPersonInfoDtoList
+     299: aload         7
+     301: invokeinterface #29,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     306: pop
+     307: aload_3
+     308: aload_0
+     309: aload         4
+     311: invokeinterface #36,  3           // InterfaceMethod org/jxls/reader/XLSReader.read:(Ljava/io/InputStream;Ljava/util/Map;)Lorg/jxls/reader/XLSReadStatus;
+     316: astore        9
+     318: aload         9
+     320: invokevirtual #37                 // Method org/jxls/reader/XLSReadStatus.isStatusOK:()Z
+     323: ifne          351
+     326: getstatic     #18                 // Field log:Lorg/slf4j/Logger;
+     329: ldc           #38                 // String 读取excel失败，失败消息{}
+     331: aload         9
+     333: invokevirtual #39                 // Method org/jxls/reader/XLSReadStatus.getReadMessages:()Ljava/util/List;
+     336: invokeinterface #40,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+     341: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+     344: dup
+     345: ldc           #41                 // String 文件解析失败，请按照标准模板进行上传！
+     347: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+     350: athrow
+     351: goto          378
+     354: astore        9
+     356: getstatic     #18                 // Field log:Lorg/slf4j/Logger;
+     359: ldc           #44                 // String 数据格式不对
+     361: aload         9
+     363: invokeinterface #45,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     368: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+     371: dup
+     372: ldc           #41                 // String 文件解析失败，请按照标准模板进行上传！
+     374: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+     377: athrow
+     378: aload         6
+     380: invokedynamic #46,  0             // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+     385: invokeinterface #47,  2           // InterfaceMethod java/util/List.removeIf:(Ljava/util/function/Predicate;)Z
+     390: pop
+     391: aload         5
+     393: invokedynamic #48,  0             // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+     398: invokeinterface #47,  2           // InterfaceMethod java/util/List.removeIf:(Ljava/util/function/Predicate;)Z
+     403: pop
+     404: ldc           #5                  // String org
+     406: aload_1
+     407: invokevirtual #4                  // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     410: ifeq          453
+     413: aload         7
+     415: invokedynamic #49,  0             // InvokeDynamic #2:test:()Ljava/util/function/Predicate;
+     420: invokeinterface #47,  2           // InterfaceMethod java/util/List.removeIf:(Ljava/util/function/Predicate;)Z
+     425: pop
+     426: aload         5
+     428: invokeinterface #50,  1           // InterfaceMethod java/util/List.size:()I
+     433: aload         7
+     435: invokeinterface #50,  1           // InterfaceMethod java/util/List.size:()I
+     440: if_icmpeq     453
+     443: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+     446: dup
+     447: ldc           #51                 // String 在Header的数据条数与Controlling Person-控制人的数据不能一一对应！
+     449: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+     452: athrow
+     453: aload         6
+     455: invokestatic  #52                 // Method org/apache/commons/collections4/CollectionUtils.isEmpty:(Ljava/util/Collection;)Z
+     458: ifeq          471
+     461: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+     464: dup
+     465: ldc           #53                 // String 在Header数据未提供！
+     467: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+     470: athrow
+     471: aload         6
+     473: iconst_0
+     474: invokeinterface #54,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     479: checkcast     #55                 // class pwc/tax/crs/cli/dto/CrsAccountInfoDto
+     482: astore        9
+     484: iconst_1
+     485: istore        10
+     487: iconst_0
+     488: istore        11
+     490: iload         11
+     492: aload         5
+     494: invokeinterface #50,  1           // InterfaceMethod java/util/List.size:()I
+     499: if_icmpge     1858
+     502: aload         5
+     504: iload         11
+     506: invokeinterface #54,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     511: checkcast     #55                 // class pwc/tax/crs/cli/dto/CrsAccountInfoDto
+     514: astore        12
+     516: aload         12
+     518: aload         9
+     520: invokevirtual #56                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingId:()Ljava/lang/String;
+     523: invokevirtual #57                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setReportingId:(Ljava/lang/String;)V
+     526: aload         12
+     528: aload         9
+     530: invokevirtual #58                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getFiid:()Ljava/lang/String;
+     533: invokevirtual #59                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setFiid:(Ljava/lang/String;)V
+     536: aload         12
+     538: aload         9
+     540: invokevirtual #60                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingType:()Ljava/lang/String;
+     543: invokevirtual #61                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setReportingType:(Ljava/lang/String;)V
+     546: aload         12
+     548: aload         9
+     550: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+     553: invokevirtual #63                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setReportingPeriod:(Ljava/lang/String;)V
+     556: aload         12
+     558: aload         9
+     560: invokevirtual #64                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getMessageTypeIndic:()Ljava/lang/String;
+     563: invokevirtual #65                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setMessageTypeIndic:(Ljava/lang/String;)V
+     566: aload         9
+     568: new           #66                 // class java/lang/StringBuilder
+     571: dup
+     572: invokespecial #67                 // Method java/lang/StringBuilder."<init>":()V
+     575: ldc           #68                 // String RE
+     577: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     580: aload         9
+     582: invokevirtual #58                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getFiid:()Ljava/lang/String;
+     585: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     588: invokestatic  #70                 // Method java/time/Year.now:()Ljava/time/Year;
+     591: invokevirtual #71                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     594: aload         12
+     596: invokevirtual #72                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getDueDiligenceInd:()Ljava/lang/String;
+     599: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     602: iload         10
+     604: bipush        8
+     606: invokestatic  #73                 // Method pwc/tax/crs/cli/utils/CRSXMLBuilderUtil.formatSn:(II)Ljava/lang/String;
+     609: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     612: invokevirtual #74                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     615: invokevirtual #75                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setMessageRefId:(Ljava/lang/String;)V
+     618: aload         12
+     620: aload         9
+     622: invokevirtual #76                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getMessageRefId:()Ljava/lang/String;
+     625: invokevirtual #75                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setMessageRefId:(Ljava/lang/String;)V
+     628: new           #77                 // class pwc/tax/crs/cli/dto/AddAccountInfoDto
+     631: dup
+     632: invokespecial #78                 // Method pwc/tax/crs/cli/dto/AddAccountInfoDto."<init>":()V
+     635: astore        13
+     637: aload         13
+     639: aload         12
+     641: invokevirtual #79                 // Method pwc/tax/crs/cli/dto/AddAccountInfoDto.setCrsAccountInfoDto:(Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;)V
+     644: aconst_null
+     645: astore        14
+     647: aload_1
+     648: astore        15
+     650: iconst_m1
+     651: istore        16
+     653: aload         15
+     655: invokevirtual #2                  // Method java/lang/String.hashCode:()I
+     658: lookupswitch  { // 3
+            -991716523: 692
+                110308: 708
+             605974394: 724
+               default: 737
+          }
+     692: aload         15
+     694: ldc           #3                  // String person
+     696: invokevirtual #4                  // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     699: ifeq          737
+     702: iconst_0
+     703: istore        16
+     705: goto          737
+     708: aload         15
+     710: ldc           #5                  // String org
+     712: invokevirtual #4                  // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     715: ifeq          737
+     718: iconst_1
+     719: istore        16
+     721: goto          737
+     724: aload         15
+     726: ldc           #6                  // String orgNoPerson
+     728: invokevirtual #4                  // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     731: ifeq          737
+     734: iconst_2
+     735: istore        16
+     737: iload         16
+     739: tableswitch   { // 0 to 2
+                     0: 764
+                     1: 998
+                     2: 1394
+               default: 1579
+          }
+     764: aload         12
+     766: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+     769: ldc           #80                 // String -
+     771: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     774: ifne          813
+     777: aload         12
+     779: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+     782: ldc           #82                 // String /
+     784: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     787: ifne          813
+     790: aload         12
+     792: new           #83                 // class cn/hutool/core/date/DateTime
+     795: dup
+     796: aload         12
+     798: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+     801: invokestatic  #84                 // Method pwc/tax/crs/cli/utils/ExcelDateCellHelper.getExcelDate:(Ljava/lang/String;)Ljava/util/Date;
+     804: invokespecial #85                 // Method cn/hutool/core/date/DateTime."<init>":(Ljava/util/Date;)V
+     807: invokevirtual #86                 // Method cn/hutool/core/date/DateTime.toDateStr:()Ljava/lang/String;
+     810: invokevirtual #63                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setReportingPeriod:(Ljava/lang/String;)V
+     813: aload         12
+     815: invokevirtual #87                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getBirthDate:()Ljava/lang/String;
+     818: ldc           #80                 // String -
+     820: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     823: ifne          862
+     826: aload         12
+     828: invokevirtual #87                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getBirthDate:()Ljava/lang/String;
+     831: ldc           #82                 // String /
+     833: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     836: ifne          862
+     839: aload         12
+     841: new           #83                 // class cn/hutool/core/date/DateTime
+     844: dup
+     845: aload         12
+     847: invokevirtual #87                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getBirthDate:()Ljava/lang/String;
+     850: invokestatic  #84                 // Method pwc/tax/crs/cli/utils/ExcelDateCellHelper.getExcelDate:(Ljava/lang/String;)Ljava/util/Date;
+     853: invokespecial #85                 // Method cn/hutool/core/date/DateTime."<init>":(Ljava/util/Date;)V
+     856: invokevirtual #86                 // Method cn/hutool/core/date/DateTime.toDateStr:()Ljava/lang/String;
+     859: invokevirtual #88                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setBirthDate:(Ljava/lang/String;)V
+     862: aload         12
+     864: new           #66                 // class java/lang/StringBuilder
+     867: dup
+     868: invokespecial #67                 // Method java/lang/StringBuilder."<init>":()V
+     871: ldc           #68                 // String RE
+     873: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     876: aload         12
+     878: invokevirtual #58                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getFiid:()Ljava/lang/String;
+     881: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     884: aload         12
+     886: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+     889: iconst_0
+     890: iconst_4
+     891: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+     894: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     897: aload         12
+     899: invokevirtual #72                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getDueDiligenceInd:()Ljava/lang/String;
+     902: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     905: iload         10
+     907: bipush        8
+     909: invokestatic  #73                 // Method pwc/tax/crs/cli/utils/CRSXMLBuilderUtil.formatSn:(II)Ljava/lang/String;
+     912: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     915: invokevirtual #74                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     918: invokevirtual #75                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setMessageRefId:(Ljava/lang/String;)V
+     921: aload         12
+     923: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+     926: ifnull        958
+     929: aload         12
+     931: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+     934: invokevirtual #91                 // Method java/lang/String.length:()I
+     937: bipush        6
+     939: if_icmplt     958
+     942: aload         12
+     944: aload         12
+     946: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+     949: iconst_0
+     950: bipush        6
+     952: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+     955: invokevirtual #92                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setIdType:(Ljava/lang/String;)V
+     958: aload         12
+     960: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+     963: ifnull        1589
+     966: aload         12
+     968: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+     971: invokevirtual #91                 // Method java/lang/String.length:()I
+     974: bipush        7
+     976: if_icmplt     1589
+     979: aload         12
+     981: aload         12
+     983: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+     986: iconst_0
+     987: bipush        7
+     989: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+     992: invokevirtual #94                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setLegalAddressType:(Ljava/lang/String;)V
+     995: goto          1589
+     998: aload         7
+    1000: iload         11
+    1002: invokeinterface #54,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+    1007: checkcast     #95                 // class pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto
+    1010: astore        14
+    1012: aload         14
+    1014: invokevirtual #96                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getBirthDate:()Ljava/lang/String;
+    1017: ldc           #80                 // String -
+    1019: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+    1022: ifne          1061
+    1025: aload         14
+    1027: invokevirtual #96                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getBirthDate:()Ljava/lang/String;
+    1030: ldc           #82                 // String /
+    1032: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+    1035: ifne          1061
+    1038: aload         14
+    1040: new           #83                 // class cn/hutool/core/date/DateTime
+    1043: dup
+    1044: aload         14
+    1046: invokevirtual #96                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getBirthDate:()Ljava/lang/String;
+    1049: invokestatic  #84                 // Method pwc/tax/crs/cli/utils/ExcelDateCellHelper.getExcelDate:(Ljava/lang/String;)Ljava/util/Date;
+    1052: invokespecial #85                 // Method cn/hutool/core/date/DateTime."<init>":(Ljava/util/Date;)V
+    1055: invokevirtual #86                 // Method cn/hutool/core/date/DateTime.toDateStr:()Ljava/lang/String;
+    1058: invokevirtual #97                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.setBirthDate:(Ljava/lang/String;)V
+    1061: aload         14
+    1063: invokevirtual #98                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getIdType:()Ljava/lang/String;
+    1066: ifnull        1098
+    1069: aload         14
+    1071: invokevirtual #98                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getIdType:()Ljava/lang/String;
+    1074: invokevirtual #91                 // Method java/lang/String.length:()I
+    1077: bipush        6
+    1079: if_icmplt     1098
+    1082: aload         14
+    1084: aload         14
+    1086: invokevirtual #98                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getIdType:()Ljava/lang/String;
+    1089: iconst_0
+    1090: bipush        6
+    1092: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+    1095: invokevirtual #99                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.setIdType:(Ljava/lang/String;)V
+    1098: aload         14
+    1100: invokevirtual #100                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1103: ifnull        1135
+    1106: aload         14
+    1108: invokevirtual #100                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1111: invokevirtual #91                 // Method java/lang/String.length:()I
+    1114: bipush        7
+    1116: if_icmplt     1135
+    1119: aload         14
+    1121: aload         14
+    1123: invokevirtual #100                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1126: iconst_0
+    1127: bipush        7
+    1129: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+    1132: invokevirtual #101                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.setLegalAddressType:(Ljava/lang/String;)V
+    1135: aload         12
+    1137: new           #66                 // class java/lang/StringBuilder
+    1140: dup
+    1141: invokespecial #67                 // Method java/lang/StringBuilder."<init>":()V
+    1144: ldc           #68                 // String RE
+    1146: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1149: aload         12
+    1151: invokevirtual #58                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getFiid:()Ljava/lang/String;
+    1154: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1157: aload         12
+    1159: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+    1162: iconst_0
+    1163: iconst_4
+    1164: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+    1167: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1170: aload         12
+    1172: invokevirtual #72                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getDueDiligenceInd:()Ljava/lang/String;
+    1175: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1178: iload         10
+    1180: bipush        8
+    1182: invokestatic  #73                 // Method pwc/tax/crs/cli/utils/CRSXMLBuilderUtil.formatSn:(II)Ljava/lang/String;
+    1185: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1188: invokevirtual #74                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1191: invokevirtual #75                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setMessageRefId:(Ljava/lang/String;)V
+    1194: aload         12
+    1196: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+    1199: ldc           #80                 // String -
+    1201: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+    1204: ifne          1243
+    1207: aload         12
+    1209: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+    1212: ldc           #82                 // String /
+    1214: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+    1217: ifne          1243
+    1220: aload         12
+    1222: new           #83                 // class cn/hutool/core/date/DateTime
+    1225: dup
+    1226: aload         12
+    1228: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+    1231: invokestatic  #84                 // Method pwc/tax/crs/cli/utils/ExcelDateCellHelper.getExcelDate:(Ljava/lang/String;)Ljava/util/Date;
+    1234: invokespecial #85                 // Method cn/hutool/core/date/DateTime."<init>":(Ljava/util/Date;)V
+    1237: invokevirtual #86                 // Method cn/hutool/core/date/DateTime.toDateStr:()Ljava/lang/String;
+    1240: invokevirtual #63                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setReportingPeriod:(Ljava/lang/String;)V
+    1243: aload         12
+    1245: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+    1248: ifnull        1280
+    1251: aload         12
+    1253: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+    1256: invokevirtual #91                 // Method java/lang/String.length:()I
+    1259: bipush        6
+    1261: if_icmplt     1280
+    1264: aload         12
+    1266: aload         12
+    1268: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+    1271: iconst_0
+    1272: bipush        6
+    1274: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+    1277: invokevirtual #92                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setIdType:(Ljava/lang/String;)V
+    1280: aload         12
+    1282: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1285: ifnull        1317
+    1288: aload         12
+    1290: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1293: invokevirtual #91                 // Method java/lang/String.length:()I
+    1296: bipush        7
+    1298: if_icmplt     1317
+    1301: aload         12
+    1303: aload         12
+    1305: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1308: iconst_0
+    1309: bipush        7
+    1311: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+    1314: invokevirtual #94                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setLegalAddressType:(Ljava/lang/String;)V
+    1317: aload         14
+    1319: invokevirtual #98                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getIdType:()Ljava/lang/String;
+    1322: ifnull        1354
+    1325: aload         14
+    1327: invokevirtual #98                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getIdType:()Ljava/lang/String;
+    1330: invokevirtual #91                 // Method java/lang/String.length:()I
+    1333: bipush        6
+    1335: if_icmplt     1354
+    1338: aload         14
+    1340: aload         14
+    1342: invokevirtual #98                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getIdType:()Ljava/lang/String;
+    1345: iconst_0
+    1346: bipush        6
+    1348: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+    1351: invokevirtual #99                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.setIdType:(Ljava/lang/String;)V
+    1354: aload         14
+    1356: invokevirtual #100                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1359: ifnull        1589
+    1362: aload         14
+    1364: invokevirtual #100                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1367: invokevirtual #91                 // Method java/lang/String.length:()I
+    1370: bipush        7
+    1372: if_icmplt     1589
+    1375: aload         14
+    1377: aload         14
+    1379: invokevirtual #100                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1382: iconst_0
+    1383: bipush        7
+    1385: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+    1388: invokevirtual #101                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.setLegalAddressType:(Ljava/lang/String;)V
+    1391: goto          1589
+    1394: aload         12
+    1396: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+    1399: ldc           #80                 // String -
+    1401: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+    1404: ifne          1443
+    1407: aload         12
+    1409: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+    1412: ldc           #82                 // String /
+    1414: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+    1417: ifne          1443
+    1420: aload         12
+    1422: new           #83                 // class cn/hutool/core/date/DateTime
+    1425: dup
+    1426: aload         12
+    1428: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+    1431: invokestatic  #84                 // Method pwc/tax/crs/cli/utils/ExcelDateCellHelper.getExcelDate:(Ljava/lang/String;)Ljava/util/Date;
+    1434: invokespecial #85                 // Method cn/hutool/core/date/DateTime."<init>":(Ljava/util/Date;)V
+    1437: invokevirtual #86                 // Method cn/hutool/core/date/DateTime.toDateStr:()Ljava/lang/String;
+    1440: invokevirtual #63                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setReportingPeriod:(Ljava/lang/String;)V
+    1443: aload         12
+    1445: new           #66                 // class java/lang/StringBuilder
+    1448: dup
+    1449: invokespecial #67                 // Method java/lang/StringBuilder."<init>":()V
+    1452: ldc           #68                 // String RE
+    1454: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1457: aload         12
+    1459: invokevirtual #58                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getFiid:()Ljava/lang/String;
+    1462: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1465: aload         12
+    1467: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+    1470: iconst_0
+    1471: iconst_4
+    1472: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+    1475: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1478: aload         12
+    1480: invokevirtual #72                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getDueDiligenceInd:()Ljava/lang/String;
+    1483: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1486: iload         10
+    1488: bipush        8
+    1490: invokestatic  #73                 // Method pwc/tax/crs/cli/utils/CRSXMLBuilderUtil.formatSn:(II)Ljava/lang/String;
+    1493: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    1496: invokevirtual #74                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+    1499: invokevirtual #75                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setMessageRefId:(Ljava/lang/String;)V
+    1502: aload         12
+    1504: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+    1507: ifnull        1539
+    1510: aload         12
+    1512: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+    1515: invokevirtual #91                 // Method java/lang/String.length:()I
+    1518: bipush        6
+    1520: if_icmplt     1539
+    1523: aload         12
+    1525: aload         12
+    1527: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+    1530: iconst_0
+    1531: bipush        6
+    1533: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+    1536: invokevirtual #92                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setIdType:(Ljava/lang/String;)V
+    1539: aload         12
+    1541: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1544: ifnull        1589
+    1547: aload         12
+    1549: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1552: invokevirtual #91                 // Method java/lang/String.length:()I
+    1555: bipush        7
+    1557: if_icmplt     1589
+    1560: aload         12
+    1562: aload         12
+    1564: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+    1567: iconst_0
+    1568: bipush        7
+    1570: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+    1573: invokevirtual #94                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setLegalAddressType:(Ljava/lang/String;)V
+    1576: goto          1589
+    1579: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+    1582: dup
+    1583: ldc           #14                 // String invalid type
+    1585: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+    1588: athrow
+    1589: aload         13
+    1591: invokestatic  #102                // Method pwc/tax/crs/cli/utils/ValidateParamHelper.validateParam:(Lpwc/tax/crs/cli/dto/AddAccountInfoDto;)V
+    1594: aconst_null
+    1595: astore        15
+    1597: aload_1
+    1598: astore        16
+    1600: iconst_m1
+    1601: istore        17
+    1603: aload         16
+    1605: invokevirtual #2                  // Method java/lang/String.hashCode:()I
+    1608: lookupswitch  { // 3
+            -991716523: 1644
+                110308: 1660
+             605974394: 1676
+               default: 1689
+          }
+    1644: aload         16
+    1646: ldc           #3                  // String person
+    1648: invokevirtual #4                  // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1651: ifeq          1689
+    1654: iconst_0
+    1655: istore        17
+    1657: goto          1689
+    1660: aload         16
+    1662: ldc           #5                  // String org
+    1664: invokevirtual #4                  // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1667: ifeq          1689
+    1670: iconst_1
+    1671: istore        17
+    1673: goto          1689
+    1676: aload         16
+    1678: ldc           #6                  // String orgNoPerson
+    1680: invokevirtual #4                  // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    1683: ifeq          1689
+    1686: iconst_2
+    1687: istore        17
+    1689: iload         17
+    1691: tableswitch   { // 0 to 2
+                     0: 1716
+                     1: 1743
+                     2: 1778
+               default: 1805
+          }
+    1716: new           #103                // class pwc/tax/crs/cli/entity/CrsAccountInfo
+    1719: dup
+    1720: aload         12
+    1722: invokespecial #104                // Method pwc/tax/crs/cli/entity/CrsAccountInfo."<init>":(Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;)V
+    1725: aconst_null
+    1726: invokestatic  #105                // Method pwc/tax/crs/cli/utils/CRSXMLBuilderUtil.builderXml:(Lpwc/tax/crs/cli/entity/CrsAccountInfo;Lpwc/tax/crs/cli/entity/CrsControllingPersonInfo;)Ljava/lang/String;
+    1729: astore        15
+    1731: aload         12
+    1733: iconst_2
+    1734: invokestatic  #106                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+    1737: invokevirtual #107                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setType:(Ljava/lang/Integer;)V
+    1740: goto          1815
+    1743: new           #103                // class pwc/tax/crs/cli/entity/CrsAccountInfo
+    1746: dup
+    1747: aload         12
+    1749: invokespecial #104                // Method pwc/tax/crs/cli/entity/CrsAccountInfo."<init>":(Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;)V
+    1752: new           #108                // class pwc/tax/crs/cli/entity/CrsControllingPersonInfo
+    1755: dup
+    1756: aload         14
+    1758: invokespecial #109                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo."<init>":(Lpwc/tax/crs/cli/dto/CrsControllingPersonInfoDto;)V
+    1761: invokestatic  #105                // Method pwc/tax/crs/cli/utils/CRSXMLBuilderUtil.builderXml:(Lpwc/tax/crs/cli/entity/CrsAccountInfo;Lpwc/tax/crs/cli/entity/CrsControllingPersonInfo;)Ljava/lang/String;
+    1764: astore        15
+    1766: aload         12
+    1768: iconst_1
+    1769: invokestatic  #106                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+    1772: invokevirtual #107                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setType:(Ljava/lang/Integer;)V
+    1775: goto          1815
+    1778: new           #103                // class pwc/tax/crs/cli/entity/CrsAccountInfo
+    1781: dup
+    1782: aload         12
+    1784: invokespecial #104                // Method pwc/tax/crs/cli/entity/CrsAccountInfo."<init>":(Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;)V
+    1787: aconst_null
+    1788: invokestatic  #105                // Method pwc/tax/crs/cli/utils/CRSXMLBuilderUtil.builderXml:(Lpwc/tax/crs/cli/entity/CrsAccountInfo;Lpwc/tax/crs/cli/entity/CrsControllingPersonInfo;)Ljava/lang/String;
+    1791: astore        15
+    1793: aload         12
+    1795: iconst_1
+    1796: invokestatic  #106                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+    1799: invokevirtual #107                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setType:(Ljava/lang/Integer;)V
+    1802: goto          1815
+    1805: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+    1808: dup
+    1809: ldc           #14                 // String invalid type
+    1811: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+    1814: athrow
+    1815: goto          1842
+    1818: astore        16
+    1820: getstatic     #18                 // Field log:Lorg/slf4j/Logger;
+    1823: ldc           #110                // String error
+    1825: aload         16
+    1827: invokeinterface #45,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+    1832: new           #111                // class java/lang/RuntimeException
+    1835: dup
+    1836: aload         16
+    1838: invokespecial #112                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+    1841: athrow
+    1842: aload         12
+    1844: aload         15
+    1846: invokevirtual #113                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setXmlContent:(Ljava/lang/String;)V
+    1849: iinc          10, 1
+    1852: iinc          11, 1
+    1855: goto          490
+    1858: aload         8
+    1860: areturn
+    Exception table:
+       from    to  target type
+         168   173   176   Class java/lang/Exception
+         307   351   354   Class org/apache/poi/openxml4j/exceptions/InvalidFormatException
+         307   351   354   Class java/io/IOException
+        1597  1815  1818   Class java/lang/Exception
+    LineNumberTable:
+      line 33: 0
+      line 34: 2
+      line 36: 116
+      line 37: 127
+      line 39: 130
+      line 40: 141
+      line 42: 144
+      line 43: 155
+      line 45: 158
+      line 49: 168
+      line 53: 173
+      line 50: 176
+      line 51: 178
+      line 52: 191
+      line 54: 201
+      line 55: 208
+      line 56: 217
+      line 57: 226
+      line 59: 235
+      line 60: 247
+      line 61: 259
+      line 63: 268
+      line 64: 273
+      line 65: 278
+      line 66: 281
+      line 67: 286
+      line 68: 295
+      line 71: 307
+      line 72: 318
+      line 73: 326
+      line 74: 341
+      line 79: 351
+      line 76: 354
+      line 77: 356
+      line 78: 368
+      line 81: 378
+      line 83: 391
+      line 85: 404
+      line 86: 413
+      line 87: 420
+      line 89: 426
+      line 90: 443
+      line 94: 453
+      line 95: 461
+      line 97: 471
+      line 98: 484
+      line 99: 487
+      line 100: 502
+      line 101: 516
+      line 102: 526
+      line 103: 536
+      line 104: 546
+      line 105: 556
+      line 107: 566
+      line 108: 618
+      line 110: 628
+      line 111: 637
+      line 112: 644
+      line 114: 647
+      line 116: 764
+      line 117: 790
+      line 119: 813
+      line 120: 839
+      line 123: 862
+      line 124: 921
+      line 125: 942
+      line 127: 958
+      line 128: 979
+      line 132: 998
+      line 133: 1012
+      line 134: 1027
+      line 135: 1038
+      line 136: 1046
+      line 137: 1055
+      line 135: 1058
+      line 139: 1061
+      line 140: 1082
+      line 142: 1098
+      line 143: 1108
+      line 144: 1119
+      line 145: 1123
+      line 149: 1135
+      line 150: 1172
+      line 149: 1191
+      line 151: 1194
+      line 152: 1220
+      line 153: 1228
+      line 152: 1240
+      line 156: 1243
+      line 157: 1264
+      line 159: 1280
+      line 160: 1301
+      line 162: 1317
+      line 163: 1338
+      line 165: 1354
+      line 166: 1364
+      line 167: 1375
+      line 168: 1379
+      line 172: 1394
+      line 173: 1420
+      line 174: 1428
+      line 173: 1440
+      line 177: 1443
+      line 178: 1480
+      line 177: 1499
+      line 179: 1502
+      line 180: 1523
+      line 182: 1539
+      line 183: 1560
+      line 187: 1579
+      line 189: 1589
+      line 191: 1594
+      line 193: 1597
+      line 195: 1716
+      line 196: 1731
+      line 197: 1740
+      line 199: 1743
+      line 201: 1766
+      line 202: 1775
+      line 204: 1778
+      line 205: 1793
+      line 206: 1802
+      line 208: 1805
+      line 214: 1815
+      line 211: 1818
+      line 212: 1820
+      line 213: 1832
+      line 215: 1842
+      line 216: 1849
+      line 99: 1852
+      line 219: 1858
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+        173       3     3 mainReader   Lorg/jxls/reader/XLSReader;
+        178      23     4     e   Ljava/lang/Exception;
+        318      33     9 readStatus   Lorg/jxls/reader/XLSReadStatus;
+        356      22     9     e   Ljava/lang/Exception;
+       1820      22    16     e   Ljava/lang/Exception;
+        516    1336    12 crsAccountInfoDto   Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;
+        637    1215    13 addAccountInfoDto   Lpwc/tax/crs/cli/dto/AddAccountInfoDto;
+        647    1205    14 controllingPersonInfoDto   Lpwc/tax/crs/cli/dto/CrsControllingPersonInfoDto;
+       1597     255    15 xmlStr   Ljava/lang/String;
+        490    1368    11     i   I
+          0    1861     0 inputXLS   Ljava/io/InputStream;
+          0    1861     1  type   Ljava/lang/String;
+          2    1859     2 inputXML   Ljava/io/InputStream;
+        201    1660     3 mainReader   Lorg/jxls/reader/XLSReader;
+        217    1644     4 beans   Ljava/util/Map;
+        226    1635     5  list   Ljava/util/List;
+        235    1626     6 accountInfoHeaderList   Ljava/util/List;
+        268    1593     7 controllingPersonInfoDtoList   Ljava/util/List;
+        286    1575     8   dto   Lpwc/tax/crs/cli/dto/CRSMainDto;
+        484    1377     9 header   Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;
+        487    1374    10    sn   I
+
+  public static pwc.tax.crs.cli.dto.CrsResult buildXml(java.io.InputStream, pwc.tax.crs.cli.enums.CrsAccountType, int) throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #114                // Method pwc/tax/crs/cli/enums/CrsAccountType.getTemplate:()Ljava/lang/String;
+       5: iload_2
+       6: invokestatic  #115                // Method readFromTemplate:(Ljava/io/InputStream;Ljava/lang/String;I)Lpwc/tax/crs/cli/dto/CrsTemplate;
+       9: astore_3
+      10: aload_3
+      11: ifnonnull     24
+      14: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+      17: dup
+      18: ldc           #116                // String 模板数据读取失败
+      20: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+      23: athrow
+      24: aload_3
+      25: invokevirtual #117                // Method pwc/tax/crs/cli/dto/CrsTemplate.getAccountInfoList:()Ljava/util/List;
+      28: astore        4
+      30: aload_3
+      31: invokevirtual #118                // Method pwc/tax/crs/cli/dto/CrsTemplate.getHeader:()Lpwc/tax/crs/cli/dto/CrsHeaderDto;
+      34: astore        5
+      36: aload_3
+      37: invokevirtual #119                // Method pwc/tax/crs/cli/dto/CrsTemplate.getControllingPersonList:()Ljava/util/List;
+      40: astore        6
+      42: new           #24                 // class java/util/HashMap
+      45: dup
+      46: invokespecial #25                 // Method java/util/HashMap."<init>":()V
+      49: astore        7
+      51: aload         6
+      53: invokestatic  #120                // Method org/apache/commons/collections4/CollectionUtils.isNotEmpty:(Ljava/util/Collection;)Z
+      56: ifeq          84
+      59: aload         6
+      61: invokeinterface #121,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+      66: invokedynamic #122,  0            // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+      71: invokestatic  #123                // Method java/util/stream/Collectors.groupingBy:(Ljava/util/function/Function;)Ljava/util/stream/Collector;
+      74: invokeinterface #124,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+      79: checkcast     #125                // class java/util/Map
+      82: astore        7
+      84: new           #26                 // class java/util/ArrayList
+      87: dup
+      88: invokespecial #27                 // Method java/util/ArrayList."<init>":()V
+      91: astore        8
+      93: iconst_0
+      94: istore        9
+      96: iload         9
+      98: aload         4
+     100: invokeinterface #50,  1           // InterfaceMethod java/util/List.size:()I
+     105: if_icmpge     717
+     108: aload         4
+     110: iload         9
+     112: invokeinterface #54,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     117: checkcast     #55                 // class pwc/tax/crs/cli/dto/CrsAccountInfoDto
+     120: astore        10
+     122: aload         10
+     124: aload         5
+     126: invokevirtual #126                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getReportingId:()Ljava/lang/String;
+     129: invokevirtual #57                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setReportingId:(Ljava/lang/String;)V
+     132: aload         10
+     134: aload         5
+     136: invokevirtual #127                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getFiid:()Ljava/lang/String;
+     139: invokevirtual #59                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setFiid:(Ljava/lang/String;)V
+     142: aload         10
+     144: aload         5
+     146: invokevirtual #128                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getReportingType:()Ljava/lang/String;
+     149: invokevirtual #61                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setReportingType:(Ljava/lang/String;)V
+     152: aload         10
+     154: aload         5
+     156: invokevirtual #129                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getReportingPeriod:()Ljava/lang/String;
+     159: invokevirtual #63                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setReportingPeriod:(Ljava/lang/String;)V
+     162: aload         10
+     164: aload         5
+     166: invokevirtual #130                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getMessageTypeIndic:()Ljava/lang/String;
+     169: invokevirtual #65                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setMessageTypeIndic:(Ljava/lang/String;)V
+     172: aload         10
+     174: aload         5
+     176: invokevirtual #131                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getDueDiligenceInd:()Ljava/lang/String;
+     179: invokevirtual #132                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setDueDiligenceInd:(Ljava/lang/String;)V
+     182: aload         10
+     184: aload         5
+     186: invokevirtual #133                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getMessageRefId:()Ljava/lang/String;
+     189: invokevirtual #75                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setMessageRefId:(Ljava/lang/String;)V
+     192: aload         10
+     194: iload_2
+     195: invokestatic  #106                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     198: invokevirtual #134                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setSn:(Ljava/lang/Integer;)V
+     201: new           #77                 // class pwc/tax/crs/cli/dto/AddAccountInfoDto
+     204: dup
+     205: invokespecial #78                 // Method pwc/tax/crs/cli/dto/AddAccountInfoDto."<init>":()V
+     208: astore        11
+     210: aload         11
+     212: aload         10
+     214: invokevirtual #79                 // Method pwc/tax/crs/cli/dto/AddAccountInfoDto.setCrsAccountInfoDto:(Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;)V
+     217: aload         7
+     219: aload         10
+     221: invokevirtual #135                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getAccountNumber:()Ljava/lang/String;
+     224: invokeinterface #136,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     229: checkcast     #137                // class java/util/List
+     232: astore        12
+     234: aload         12
+     236: invokestatic  #120                // Method org/apache/commons/collections4/CollectionUtils.isNotEmpty:(Ljava/util/Collection;)Z
+     239: ifeq          411
+     242: aload         12
+     244: invokeinterface #138,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     249: astore        13
+     251: aload         13
+     253: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     258: ifeq          404
+     261: aload         13
+     263: invokeinterface #140,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     268: checkcast     #95                 // class pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto
+     271: astore        14
+     273: aload         14
+     275: ifnull        401
+     278: aload         14
+     280: invokevirtual #96                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getBirthDate:()Ljava/lang/String;
+     283: ldc           #80                 // String -
+     285: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     288: ifne          327
+     291: aload         14
+     293: invokevirtual #96                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getBirthDate:()Ljava/lang/String;
+     296: ldc           #82                 // String /
+     298: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     301: ifne          327
+     304: aload         14
+     306: new           #83                 // class cn/hutool/core/date/DateTime
+     309: dup
+     310: aload         14
+     312: invokevirtual #96                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getBirthDate:()Ljava/lang/String;
+     315: invokestatic  #84                 // Method pwc/tax/crs/cli/utils/ExcelDateCellHelper.getExcelDate:(Ljava/lang/String;)Ljava/util/Date;
+     318: invokespecial #85                 // Method cn/hutool/core/date/DateTime."<init>":(Ljava/util/Date;)V
+     321: invokevirtual #86                 // Method cn/hutool/core/date/DateTime.toDateStr:()Ljava/lang/String;
+     324: invokevirtual #97                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.setBirthDate:(Ljava/lang/String;)V
+     327: aload         14
+     329: invokevirtual #98                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getIdType:()Ljava/lang/String;
+     332: ifnull        364
+     335: aload         14
+     337: invokevirtual #98                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getIdType:()Ljava/lang/String;
+     340: invokevirtual #91                 // Method java/lang/String.length:()I
+     343: bipush        6
+     345: if_icmplt     364
+     348: aload         14
+     350: aload         14
+     352: invokevirtual #98                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getIdType:()Ljava/lang/String;
+     355: iconst_0
+     356: bipush        6
+     358: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+     361: invokevirtual #99                 // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.setIdType:(Ljava/lang/String;)V
+     364: aload         14
+     366: invokevirtual #100                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getLegalAddressType:()Ljava/lang/String;
+     369: ifnull        401
+     372: aload         14
+     374: invokevirtual #100                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getLegalAddressType:()Ljava/lang/String;
+     377: invokevirtual #91                 // Method java/lang/String.length:()I
+     380: bipush        7
+     382: if_icmplt     401
+     385: aload         14
+     387: aload         14
+     389: invokevirtual #100                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getLegalAddressType:()Ljava/lang/String;
+     392: iconst_0
+     393: bipush        7
+     395: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+     398: invokevirtual #101                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.setLegalAddressType:(Ljava/lang/String;)V
+     401: goto          251
+     404: aload         10
+     406: aload         12
+     408: invokevirtual #141                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setControlPersons:(Ljava/util/List;)V
+     411: aload         10
+     413: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+     416: ldc           #80                 // String -
+     418: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     421: ifne          460
+     424: aload         10
+     426: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+     429: ldc           #82                 // String /
+     431: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     434: ifne          460
+     437: aload         10
+     439: new           #83                 // class cn/hutool/core/date/DateTime
+     442: dup
+     443: aload         10
+     445: invokevirtual #62                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingPeriod:()Ljava/lang/String;
+     448: invokestatic  #84                 // Method pwc/tax/crs/cli/utils/ExcelDateCellHelper.getExcelDate:(Ljava/lang/String;)Ljava/util/Date;
+     451: invokespecial #85                 // Method cn/hutool/core/date/DateTime."<init>":(Ljava/util/Date;)V
+     454: invokevirtual #86                 // Method cn/hutool/core/date/DateTime.toDateStr:()Ljava/lang/String;
+     457: invokevirtual #63                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setReportingPeriod:(Ljava/lang/String;)V
+     460: getstatic     #142                // Field pwc/tax/crs/cli/enums/CrsAccountType.PERSON:Lpwc/tax/crs/cli/enums/CrsAccountType;
+     463: aload_1
+     464: invokevirtual #143                // Method pwc/tax/crs/cli/enums/CrsAccountType.equals:(Ljava/lang/Object;)Z
+     467: ifeq          519
+     470: aload         10
+     472: invokevirtual #87                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getBirthDate:()Ljava/lang/String;
+     475: ldc           #80                 // String -
+     477: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     480: ifne          519
+     483: aload         10
+     485: invokevirtual #87                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getBirthDate:()Ljava/lang/String;
+     488: ldc           #82                 // String /
+     490: invokevirtual #81                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     493: ifne          519
+     496: aload         10
+     498: new           #83                 // class cn/hutool/core/date/DateTime
+     501: dup
+     502: aload         10
+     504: invokevirtual #87                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getBirthDate:()Ljava/lang/String;
+     507: invokestatic  #84                 // Method pwc/tax/crs/cli/utils/ExcelDateCellHelper.getExcelDate:(Ljava/lang/String;)Ljava/util/Date;
+     510: invokespecial #85                 // Method cn/hutool/core/date/DateTime."<init>":(Ljava/util/Date;)V
+     513: invokevirtual #86                 // Method cn/hutool/core/date/DateTime.toDateStr:()Ljava/lang/String;
+     516: invokevirtual #88                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setBirthDate:(Ljava/lang/String;)V
+     519: aload         10
+     521: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+     524: ifnull        556
+     527: aload         10
+     529: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+     532: invokevirtual #91                 // Method java/lang/String.length:()I
+     535: bipush        6
+     537: if_icmplt     556
+     540: aload         10
+     542: aload         10
+     544: invokevirtual #90                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getIdType:()Ljava/lang/String;
+     547: iconst_0
+     548: bipush        6
+     550: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+     553: invokevirtual #92                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setIdType:(Ljava/lang/String;)V
+     556: aload         10
+     558: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+     561: ifnull        593
+     564: aload         10
+     566: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+     569: invokevirtual #91                 // Method java/lang/String.length:()I
+     572: bipush        7
+     574: if_icmplt     593
+     577: aload         10
+     579: aload         10
+     581: invokevirtual #93                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getLegalAddressType:()Ljava/lang/String;
+     584: iconst_0
+     585: bipush        7
+     587: invokevirtual #89                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+     590: invokevirtual #94                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setLegalAddressType:(Ljava/lang/String;)V
+     593: aload         10
+     595: invokevirtual #144                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getAddressFreeEn:()Ljava/lang/String;
+     598: invokestatic  #145                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     601: ifeq          638
+     604: aload         10
+     606: aload         10
+     608: invokevirtual #144                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getAddressFreeEn:()Ljava/lang/String;
+     611: ldc           #146                // String |
+     613: ldc           #147                // String
+     615: invokevirtual #148                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+     618: invokevirtual #149                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setAddressFreeEn:(Ljava/lang/String;)V
+     621: aload         10
+     623: aload         10
+     625: invokevirtual #144                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getAddressFreeEn:()Ljava/lang/String;
+     628: ldc           #150                // String ，
+     630: ldc           #151                // String ,
+     632: invokevirtual #148                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+     635: invokevirtual #149                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setAddressFreeEn:(Ljava/lang/String;)V
+     638: aload         11
+     640: invokestatic  #102                // Method pwc/tax/crs/cli/utils/ValidateParamHelper.validateParam:(Lpwc/tax/crs/cli/dto/AddAccountInfoDto;)V
+     643: goto          663
+     646: astore        13
+     648: getstatic     #18                 // Field log:Lorg/slf4j/Logger;
+     651: ldc           #152                // String 参数校验失败
+     653: aload         13
+     655: invokeinterface #45,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     660: aload         13
+     662: athrow
+     663: getstatic     #142                // Field pwc/tax/crs/cli/enums/CrsAccountType.PERSON:Lpwc/tax/crs/cli/enums/CrsAccountType;
+     666: aload_1
+     667: invokevirtual #143                // Method pwc/tax/crs/cli/enums/CrsAccountType.equals:(Ljava/lang/Object;)Z
+     670: ifeq          685
+     673: aload         10
+     675: iconst_2
+     676: invokestatic  #106                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     679: invokevirtual #107                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setType:(Ljava/lang/Integer;)V
+     682: goto          694
+     685: aload         10
+     687: iconst_1
+     688: invokestatic  #106                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     691: invokevirtual #107                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setType:(Ljava/lang/Integer;)V
+     694: aload         8
+     696: new           #103                // class pwc/tax/crs/cli/entity/CrsAccountInfo
+     699: dup
+     700: aload         10
+     702: invokespecial #104                // Method pwc/tax/crs/cli/entity/CrsAccountInfo."<init>":(Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;)V
+     705: invokeinterface #153,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     710: pop
+     711: iinc          9, 1
+     714: goto          96
+     717: aload         8
+     719: aload         5
+     721: invokestatic  #154                // Method pwc/tax/crs/cli/utils/CRSXMLBuilderUtil.buildPersonXml:(Ljava/util/List;Lpwc/tax/crs/cli/dto/CrsHeaderDto;)Ljava/lang/String;
+     724: astore        9
+     726: aload         4
+     728: aload         9
+     730: invokedynamic #155,  0            // InvokeDynamic #4:accept:(Ljava/lang/String;)Ljava/util/function/Consumer;
+     735: invokeinterface #156,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+     740: invokestatic  #157                // Method pwc/tax/crs/cli/dto/CrsResult.builder:()Lpwc/tax/crs/cli/dto/CrsResult$CrsResultBuilder;
+     743: aload         9
+     745: invokevirtual #158                // Method pwc/tax/crs/cli/dto/CrsResult$CrsResultBuilder.xml:(Ljava/lang/String;)Lpwc/tax/crs/cli/dto/CrsResult$CrsResultBuilder;
+     748: aload         5
+     750: invokevirtual #133                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getMessageRefId:()Ljava/lang/String;
+     753: invokevirtual #159                // Method pwc/tax/crs/cli/dto/CrsResult$CrsResultBuilder.messageRefId:(Ljava/lang/String;)Lpwc/tax/crs/cli/dto/CrsResult$CrsResultBuilder;
+     756: aload         4
+     758: invokevirtual #160                // Method pwc/tax/crs/cli/dto/CrsResult$CrsResultBuilder.accounts:(Ljava/util/List;)Lpwc/tax/crs/cli/dto/CrsResult$CrsResultBuilder;
+     761: invokevirtual #161                // Method pwc/tax/crs/cli/dto/CrsResult$CrsResultBuilder.build:()Lpwc/tax/crs/cli/dto/CrsResult;
+     764: areturn
+     765: astore        9
+     767: getstatic     #18                 // Field log:Lorg/slf4j/Logger;
+     770: ldc           #162                // String err
+     772: aload         9
+     774: invokeinterface #45,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     779: new           #111                // class java/lang/RuntimeException
+     782: dup
+     783: aload         9
+     785: invokespecial #112                // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+     788: athrow
+    Exception table:
+       from    to  target type
+         638   643   646   Class java/lang/Exception
+         717   764   765   Class java/lang/Exception
+    LineNumberTable:
+      line 225: 0
+      line 226: 10
+      line 227: 14
+      line 229: 24
+      line 230: 30
+      line 231: 36
+      line 232: 42
+      line 233: 51
+      line 234: 59
+      line 236: 84
+      line 237: 93
+      line 238: 108
+      line 239: 122
+      line 240: 132
+      line 241: 142
+      line 242: 152
+      line 243: 162
+      line 244: 172
+      line 245: 182
+      line 246: 192
+      line 249: 201
+      line 250: 210
+      line 251: 217
+      line 252: 234
+      line 253: 242
+      line 254: 273
+      line 255: 278
+      line 256: 293
+      line 257: 304
+      line 258: 312
+      line 259: 321
+      line 257: 324
+      line 261: 327
+      line 262: 348
+      line 264: 364
+      line 265: 374
+      line 266: 385
+      line 267: 389
+      line 270: 401
+      line 271: 404
+      line 273: 411
+      line 274: 437
+      line 276: 460
+      line 277: 470
+      line 278: 496
+      line 283: 519
+      line 284: 540
+      line 286: 556
+      line 287: 577
+      line 289: 593
+      line 290: 604
+      line 291: 621
+      line 294: 638
+      line 298: 643
+      line 295: 646
+      line 296: 648
+      line 297: 660
+      line 299: 663
+      line 300: 673
+      line 302: 685
+      line 304: 694
+      line 237: 711
+      line 307: 717
+      line 308: 726
+      line 309: 740
+      line 310: 765
+      line 311: 767
+      line 312: 779
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+        273     128    14 controlPerson   Lpwc/tax/crs/cli/dto/CrsControllingPersonInfoDto;
+        648      15    13     e   Ljava/lang/Exception;
+        122     589    10 crsAccountInfoDto   Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;
+        210     501    11 addAccountInfoDto   Lpwc/tax/crs/cli/dto/AddAccountInfoDto;
+        234     477    12 controlPersons   Ljava/util/List;
+         96     621     9     i   I
+        726      39     9   xml   Ljava/lang/String;
+        767      22     9     e   Ljava/lang/Exception;
+          0     789     0 input   Ljava/io/InputStream;
+          0     789     1  type   Lpwc/tax/crs/cli/enums/CrsAccountType;
+          0     789     2    sn   I
+         10     779     3 crsTemplate   Lpwc/tax/crs/cli/dto/CrsTemplate;
+         30     759     4  list   Ljava/util/List;
+         36     753     5 header   Lpwc/tax/crs/cli/dto/CrsHeaderDto;
+         42     747     6 controllingPersonList   Ljava/util/List;
+         51     738     7 controlPersonMap   Ljava/util/Map;
+         93     696     8  data   Ljava/util/List;
+
+  private static pwc.tax.crs.cli.dto.CrsTemplate readFromTemplate(java.io.InputStream, java.lang.String, int) throws java.io.IOException;
+    Code:
+       0: ldc           #7                  // class pwc/tax/crs/cli/utils/CRSUtil
+       2: invokevirtual #8                  // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+       5: aload_1
+       6: invokevirtual #10                 // Method java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+       9: astore_3
+      10: aload_3
+      11: invokestatic  #16                 // Method org/jxls/reader/ReaderBuilder.buildFromXML:(Ljava/io/InputStream;)Lorg/jxls/reader/XLSReader;
+      14: astore        4
+      16: goto          44
+      19: astore        5
+      21: getstatic     #18                 // Field log:Lorg/slf4j/Logger;
+      24: aload         5
+      26: invokevirtual #19                 // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+      29: invokeinterface #20,  2           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+      34: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+      37: dup
+      38: ldc           #21                 // String excel解析失败
+      40: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+      43: athrow
+      44: invokestatic  #22                 // Method org/jxls/reader/ReaderConfig.getInstance:()Lorg/jxls/reader/ReaderConfig;
+      47: iconst_1
+      48: invokevirtual #23                 // Method org/jxls/reader/ReaderConfig.setSkipErrors:(Z)V
+      51: new           #24                 // class java/util/HashMap
+      54: dup
+      55: invokespecial #25                 // Method java/util/HashMap."<init>":()V
+      58: astore        5
+      60: new           #26                 // class java/util/ArrayList
+      63: dup
+      64: invokespecial #27                 // Method java/util/ArrayList."<init>":()V
+      67: astore        6
+      69: new           #163                // class pwc/tax/crs/cli/dto/CrsHeaderDto
+      72: dup
+      73: invokespecial #164                // Method pwc/tax/crs/cli/dto/CrsHeaderDto."<init>":()V
+      76: astore        7
+      78: new           #26                 // class java/util/ArrayList
+      81: dup
+      82: invokespecial #27                 // Method java/util/ArrayList."<init>":()V
+      85: astore        8
+      87: aload         5
+      89: ldc           #165                // String header
+      91: aload         7
+      93: invokeinterface #29,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      98: pop
+      99: aload         5
+     101: ldc           #30                 // String accountInfoList
+     103: aload         6
+     105: invokeinterface #29,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     110: pop
+     111: aload         5
+     113: ldc           #35                 // String controllingPersonInfoDtoList
+     115: aload         8
+     117: invokeinterface #29,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     122: pop
+     123: aload         4
+     125: aload_0
+     126: aload         5
+     128: invokeinterface #36,  3           // InterfaceMethod org/jxls/reader/XLSReader.read:(Ljava/io/InputStream;Ljava/util/Map;)Lorg/jxls/reader/XLSReadStatus;
+     133: astore        9
+     135: aload         9
+     137: invokevirtual #37                 // Method org/jxls/reader/XLSReadStatus.isStatusOK:()Z
+     140: ifne          168
+     143: getstatic     #18                 // Field log:Lorg/slf4j/Logger;
+     146: ldc           #166                // String 读取excel数据失败，失败消息：{}
+     148: aload         9
+     150: invokevirtual #39                 // Method org/jxls/reader/XLSReadStatus.getReadMessages:()Ljava/util/List;
+     153: invokeinterface #40,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+     158: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+     161: dup
+     162: ldc           #41                 // String 文件解析失败，请按照标准模板进行上传！
+     164: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+     167: athrow
+     168: aload_3
+     169: invokevirtual #167                // Method java/io/InputStream.close:()V
+     172: goto          208
+     175: astore        9
+     177: getstatic     #18                 // Field log:Lorg/slf4j/Logger;
+     180: ldc           #168                // String 解析失败
+     182: aload         9
+     184: invokeinterface #45,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     189: new           #13                 // class pwc/tax/common/exceptions/BusinessException
+     192: dup
+     193: ldc           #41                 // String 文件解析失败，请按照标准模板进行上传！
+     195: invokespecial #15                 // Method pwc/tax/common/exceptions/BusinessException."<init>":(Ljava/lang/String;)V
+     198: athrow
+     199: astore        10
+     201: aload_3
+     202: invokevirtual #167                // Method java/io/InputStream.close:()V
+     205: aload         10
+     207: athrow
+     208: aload         6
+     210: invokedynamic #169,  0            // InvokeDynamic #5:test:()Ljava/util/function/Predicate;
+     215: invokeinterface #47,  2           // InterfaceMethod java/util/List.removeIf:(Ljava/util/function/Predicate;)Z
+     220: pop
+     221: aload         8
+     223: invokedynamic #170,  0            // InvokeDynamic #6:test:()Ljava/util/function/Predicate;
+     228: invokeinterface #47,  2           // InterfaceMethod java/util/List.removeIf:(Ljava/util/function/Predicate;)Z
+     233: pop
+     234: aload         7
+     236: new           #66                 // class java/lang/StringBuilder
+     239: dup
+     240: invokespecial #67                 // Method java/lang/StringBuilder."<init>":()V
+     243: ldc           #68                 // String RE
+     245: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     248: aload         7
+     250: invokevirtual #127                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getFiid:()Ljava/lang/String;
+     253: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     256: invokestatic  #70                 // Method java/time/Year.now:()Ljava/time/Year;
+     259: invokevirtual #71                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     262: aload         7
+     264: invokevirtual #131                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getDueDiligenceInd:()Ljava/lang/String;
+     267: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     270: iload_2
+     271: bipush        8
+     273: invokestatic  #73                 // Method pwc/tax/crs/cli/utils/CRSXMLBuilderUtil.formatSn:(II)Ljava/lang/String;
+     276: invokevirtual #69                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     279: invokevirtual #74                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     282: invokevirtual #171                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.setMessageRefId:(Ljava/lang/String;)V
+     285: getstatic     #18                 // Field log:Lorg/slf4j/Logger;
+     288: ldc           #172                // String excel读取成功，当前数据量{}
+     290: aload         6
+     292: invokeinterface #50,  1           // InterfaceMethod java/util/List.size:()I
+     297: invokestatic  #106                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     300: invokeinterface #173,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+     305: invokestatic  #174                // Method pwc/tax/crs/cli/dto/CrsTemplate.builder:()Lpwc/tax/crs/cli/dto/CrsTemplate$CrsTemplateBuilder;
+     308: aload         6
+     310: invokevirtual #175                // Method pwc/tax/crs/cli/dto/CrsTemplate$CrsTemplateBuilder.accountInfoList:(Ljava/util/List;)Lpwc/tax/crs/cli/dto/CrsTemplate$CrsTemplateBuilder;
+     313: aload         7
+     315: invokevirtual #176                // Method pwc/tax/crs/cli/dto/CrsTemplate$CrsTemplateBuilder.header:(Lpwc/tax/crs/cli/dto/CrsHeaderDto;)Lpwc/tax/crs/cli/dto/CrsTemplate$CrsTemplateBuilder;
+     318: aload         8
+     320: invokevirtual #177                // Method pwc/tax/crs/cli/dto/CrsTemplate$CrsTemplateBuilder.controllingPersonList:(Ljava/util/List;)Lpwc/tax/crs/cli/dto/CrsTemplate$CrsTemplateBuilder;
+     323: invokevirtual #178                // Method pwc/tax/crs/cli/dto/CrsTemplate$CrsTemplateBuilder.build:()Lpwc/tax/crs/cli/dto/CrsTemplate;
+     326: areturn
+    Exception table:
+       from    to  target type
+          10    16    19   Class java/lang/Exception
+         123   168   175   Class org/apache/poi/openxml4j/exceptions/InvalidFormatException
+         123   168   175   Class java/io/IOException
+         123   168   199   any
+         175   201   199   any
+    LineNumberTable:
+      line 317: 0
+      line 320: 10
+      line 324: 16
+      line 321: 19
+      line 322: 21
+      line 323: 34
+      line 326: 44
+      line 327: 51
+      line 328: 60
+      line 329: 69
+      line 330: 78
+      line 331: 87
+      line 332: 99
+      line 333: 111
+      line 335: 123
+      line 336: 135
+      line 337: 143
+      line 338: 158
+      line 344: 168
+      line 345: 172
+      line 340: 175
+      line 341: 177
+      line 342: 189
+      line 344: 199
+      line 345: 205
+      line 346: 208
+      line 347: 221
+      line 348: 234
+      line 349: 285
+      line 350: 305
+      line 351: 310
+      line 352: 315
+      line 353: 320
+      line 354: 323
+      line 350: 326
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         16       3     4 mainReader   Lorg/jxls/reader/XLSReader;
+         21      23     5     e   Ljava/lang/Exception;
+        135      33     9 readStatus   Lorg/jxls/reader/XLSReadStatus;
+        177      22     9     e   Ljava/lang/Exception;
+          0     327     0 input   Ljava/io/InputStream;
+          0     327     1 template   Ljava/lang/String;
+          0     327     2    sn   I
+         10     317     3 inputXML   Ljava/io/InputStream;
+         44     283     4 mainReader   Lorg/jxls/reader/XLSReader;
+         60     267     5 beans   Ljava/util/Map;
+         69     258     6  list   Ljava/util/List;
+         78     249     7 header   Lpwc/tax/crs/cli/dto/CrsHeaderDto;
+         87     240     8 controllingPersonInfoList   Ljava/util/List;
+
+  private static boolean lambda$readFromTemplate$5(pwc.tax.crs.cli.dto.CrsControllingPersonInfoDto);
+    Code:
+       0: aload_0
+       1: invokevirtual #179                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getAccountNumber:()Ljava/lang/String;
+       4: invokestatic  #180                // Method org/apache/commons/lang3/StringUtils.isBlank:(Ljava/lang/CharSequence;)Z
+       7: ireturn
+    LineNumberTable:
+      line 347: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       8     0     c   Lpwc/tax/crs/cli/dto/CrsControllingPersonInfoDto;
+
+  private static boolean lambda$readFromTemplate$4(pwc.tax.crs.cli.dto.CrsAccountInfoDto);
+    Code:
+       0: aload_0
+       1: invokevirtual #135                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getAccountNumber:()Ljava/lang/String;
+       4: invokestatic  #180                // Method org/apache/commons/lang3/StringUtils.isBlank:(Ljava/lang/CharSequence;)Z
+       7: ireturn
+    LineNumberTable:
+      line 346: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       8     0     a   Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;
+
+  private static void lambda$buildXml$3(java.lang.String, pwc.tax.crs.cli.dto.CrsAccountInfoDto);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #113                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.setXmlContent:(Ljava/lang/String;)V
+       5: return
+    LineNumberTable:
+      line 308: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       6     0   xml   Ljava/lang/String;
+          0       6     1     l   Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;
+
+  private static boolean lambda$extractAndBuildXml$2(pwc.tax.crs.cli.dto.CrsControllingPersonInfoDto);
+    Code:
+       0: aload_0
+       1: invokevirtual #179                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getAccountNumber:()Ljava/lang/String;
+       4: ifnull        17
+       7: aload_0
+       8: invokevirtual #179                // Method pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto.getAccountNumber:()Ljava/lang/String;
+      11: invokevirtual #181                // Method java/lang/String.isEmpty:()Z
+      14: ifeq          21
+      17: iconst_1
+      18: goto          22
+      21: iconst_0
+      22: ireturn
+    LineNumberTable:
+      line 87: 0
+      line 88: 8
+      line 87: 22
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      23     0 controllingPersonInfoDto   Lpwc/tax/crs/cli/dto/CrsControllingPersonInfoDto;
+
+  private static boolean lambda$extractAndBuildXml$1(pwc.tax.crs.cli.dto.CrsAccountInfoDto);
+    Code:
+       0: aload_0
+       1: invokevirtual #135                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getAccountNumber:()Ljava/lang/String;
+       4: ifnull        17
+       7: aload_0
+       8: invokevirtual #135                // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getAccountNumber:()Ljava/lang/String;
+      11: invokevirtual #181                // Method java/lang/String.isEmpty:()Z
+      14: ifeq          21
+      17: iconst_1
+      18: goto          22
+      21: iconst_0
+      22: ireturn
+    LineNumberTable:
+      line 83: 0
+      line 84: 8
+      line 83: 22
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      23     0 crsAccountInfoDto   Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;
+
+  private static boolean lambda$extractAndBuildXml$0(pwc.tax.crs.cli.dto.CrsAccountInfoDto);
+    Code:
+       0: aload_0
+       1: invokevirtual #56                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingId:()Ljava/lang/String;
+       4: ifnull        17
+       7: aload_0
+       8: invokevirtual #56                 // Method pwc/tax/crs/cli/dto/CrsAccountInfoDto.getReportingId:()Ljava/lang/String;
+      11: invokevirtual #181                // Method java/lang/String.isEmpty:()Z
+      14: ifeq          21
+      17: iconst_1
+      18: goto          22
+      21: iconst_0
+      22: ireturn
+    LineNumberTable:
+      line 81: 0
+      line 82: 8
+      line 81: 22
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      23     0 crsAccountInfoDto   Lpwc/tax/crs/cli/dto/CrsAccountInfoDto;
+
+  static {};
+    Code:
+       0: ldc           #7                  // class pwc/tax/crs/cli/utils/CRSUtil
+       2: invokestatic  #182                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+       5: putstatic     #18                 // Field log:Lorg/slf4j/Logger;
+       8: return
+    LineNumberTable:
+      line 27: 0
+}

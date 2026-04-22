@@ -1,0 +1,290 @@
+Compiled from "RandomNumberUtil.java"
+public class pwc.tax.crs.cli.utils.RandomNumberUtil {
+  private static final int NUMBER_LENGTH;
+
+  private static final int MAX_NUMBER;
+
+  private static final java.util.Random random;
+
+  private static final java.lang.String FILE_PATH;
+
+  private static java.util.Set<java.lang.Integer> generatedNumbers;
+
+  public pwc.tax.crs.cli.utils.RandomNumberUtil();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+    LineNumberTable:
+      line 8: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lpwc/tax/crs/cli/utils/RandomNumberUtil;
+
+  public static int generateUniqueRandomNumber();
+    Code:
+       0: getstatic     #2                  // Field random:Ljava/util/Random;
+       3: getstatic     #3                  // Field MAX_NUMBER:I
+       6: invokevirtual #4                  // Method java/util/Random.nextInt:(I)I
+       9: istore_0
+      10: iload_0
+      11: invokestatic  #5                  // Method isUnique:(I)Z
+      14: ifeq          0
+      17: getstatic     #6                  // Field generatedNumbers:Ljava/util/Set;
+      20: iload_0
+      21: invokestatic  #7                  // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      24: invokeinterface #8,  2            // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      29: pop
+      30: iload_0
+      31: invokestatic  #9                  // Method saveGeneratedNumberToFile:(I)V
+      34: iload_0
+      35: ireturn
+    LineNumberTable:
+      line 22: 0
+      line 23: 10
+      line 25: 17
+      line 26: 30
+      line 27: 34
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         10      26     0 number   I
+
+  private static boolean isUnique(int);
+    Code:
+       0: getstatic     #6                  // Field generatedNumbers:Ljava/util/Set;
+       3: iload_0
+       4: invokestatic  #7                  // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       7: invokeinterface #10,  2           // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      12: ifne          19
+      15: iconst_1
+      16: goto          20
+      19: iconst_0
+      20: ireturn
+    LineNumberTable:
+      line 31: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      21     0 number   I
+
+  private static java.util.Set<java.lang.Integer> loadGeneratedNumbersFromFile();
+    Code:
+       0: new           #11                 // class java/util/HashSet
+       3: dup
+       4: invokespecial #12                 // Method java/util/HashSet."<init>":()V
+       7: astore_0
+       8: new           #13                 // class java/io/BufferedReader
+      11: dup
+      12: new           #14                 // class java/io/FileReader
+      15: dup
+      16: ldc           #16                 // String generated_numbers.txt
+      18: invokespecial #17                 // Method java/io/FileReader."<init>":(Ljava/lang/String;)V
+      21: invokespecial #18                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+      24: astore_1
+      25: aconst_null
+      26: astore_2
+      27: aload_1
+      28: invokevirtual #19                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+      31: dup
+      32: astore_3
+      33: ifnull        53
+      36: aload_0
+      37: aload_3
+      38: invokestatic  #20                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      41: invokestatic  #7                  // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      44: invokeinterface #8,  2            // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      49: pop
+      50: goto          27
+      53: aload_1
+      54: ifnull        124
+      57: aload_2
+      58: ifnull        77
+      61: aload_1
+      62: invokevirtual #21                 // Method java/io/BufferedReader.close:()V
+      65: goto          124
+      68: astore_3
+      69: aload_2
+      70: aload_3
+      71: invokevirtual #23                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+      74: goto          124
+      77: aload_1
+      78: invokevirtual #21                 // Method java/io/BufferedReader.close:()V
+      81: goto          124
+      84: astore_3
+      85: aload_3
+      86: astore_2
+      87: aload_3
+      88: athrow
+      89: astore        4
+      91: aload_1
+      92: ifnull        121
+      95: aload_2
+      96: ifnull        117
+      99: aload_1
+     100: invokevirtual #21                 // Method java/io/BufferedReader.close:()V
+     103: goto          121
+     106: astore        5
+     108: aload_2
+     109: aload         5
+     111: invokevirtual #23                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     114: goto          121
+     117: aload_1
+     118: invokevirtual #21                 // Method java/io/BufferedReader.close:()V
+     121: aload         4
+     123: athrow
+     124: goto          156
+     127: astore_1
+     128: getstatic     #25                 // Field java/lang/System.err:Ljava/io/PrintStream;
+     131: new           #26                 // class java/lang/StringBuilder
+     134: dup
+     135: invokespecial #27                 // Method java/lang/StringBuilder."<init>":()V
+     138: ldc           #28                 // String Failed to load generated numbers from file:
+     140: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     143: aload_1
+     144: invokevirtual #30                 // Method java/io/IOException.getMessage:()Ljava/lang/String;
+     147: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     150: invokevirtual #31                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     153: invokevirtual #32                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     156: aload_0
+     157: areturn
+    Exception table:
+       from    to  target type
+          61    65    68   Class java/lang/Throwable
+          27    53    84   Class java/lang/Throwable
+          27    53    89   any
+          99   103   106   Class java/lang/Throwable
+          84    91    89   any
+           8   124   127   Class java/io/IOException
+    LineNumberTable:
+      line 35: 0
+      line 36: 8
+      line 38: 27
+      line 39: 36
+      line 41: 53
+      line 36: 84
+      line 41: 89
+      line 43: 124
+      line 41: 127
+      line 42: 128
+      line 44: 156
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         33      20     3  line   Ljava/lang/String;
+         25      99     1 reader   Ljava/io/BufferedReader;
+        128      28     1     e   Ljava/io/IOException;
+          8     150     0 numbers   Ljava/util/Set;
+
+  private static void saveGeneratedNumberToFile(int);
+    Code:
+       0: new           #33                 // class java/io/BufferedWriter
+       3: dup
+       4: new           #34                 // class java/io/FileWriter
+       7: dup
+       8: ldc           #16                 // String generated_numbers.txt
+      10: iconst_1
+      11: invokespecial #35                 // Method java/io/FileWriter."<init>":(Ljava/lang/String;Z)V
+      14: invokespecial #36                 // Method java/io/BufferedWriter."<init>":(Ljava/io/Writer;)V
+      17: astore_1
+      18: aconst_null
+      19: astore_2
+      20: aload_1
+      21: iload_0
+      22: invokestatic  #37                 // Method java/lang/Integer.toString:(I)Ljava/lang/String;
+      25: invokevirtual #38                 // Method java/io/BufferedWriter.write:(Ljava/lang/String;)V
+      28: aload_1
+      29: invokevirtual #39                 // Method java/io/BufferedWriter.newLine:()V
+      32: aload_1
+      33: ifnull        103
+      36: aload_2
+      37: ifnull        56
+      40: aload_1
+      41: invokevirtual #40                 // Method java/io/BufferedWriter.close:()V
+      44: goto          103
+      47: astore_3
+      48: aload_2
+      49: aload_3
+      50: invokevirtual #23                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+      53: goto          103
+      56: aload_1
+      57: invokevirtual #40                 // Method java/io/BufferedWriter.close:()V
+      60: goto          103
+      63: astore_3
+      64: aload_3
+      65: astore_2
+      66: aload_3
+      67: athrow
+      68: astore        4
+      70: aload_1
+      71: ifnull        100
+      74: aload_2
+      75: ifnull        96
+      78: aload_1
+      79: invokevirtual #40                 // Method java/io/BufferedWriter.close:()V
+      82: goto          100
+      85: astore        5
+      87: aload_2
+      88: aload         5
+      90: invokevirtual #23                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+      93: goto          100
+      96: aload_1
+      97: invokevirtual #40                 // Method java/io/BufferedWriter.close:()V
+     100: aload         4
+     102: athrow
+     103: goto          135
+     106: astore_1
+     107: getstatic     #25                 // Field java/lang/System.err:Ljava/io/PrintStream;
+     110: new           #26                 // class java/lang/StringBuilder
+     113: dup
+     114: invokespecial #27                 // Method java/lang/StringBuilder."<init>":()V
+     117: ldc           #41                 // String Failed to save generated number to file:
+     119: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     122: aload_1
+     123: invokevirtual #30                 // Method java/io/IOException.getMessage:()Ljava/lang/String;
+     126: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     129: invokevirtual #31                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     132: invokevirtual #32                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     135: return
+    Exception table:
+       from    to  target type
+          40    44    47   Class java/lang/Throwable
+          20    32    63   Class java/lang/Throwable
+          20    32    68   any
+          78    82    85   Class java/lang/Throwable
+          63    70    68   any
+           0   103   106   Class java/io/IOException
+    LineNumberTable:
+      line 48: 0
+      line 49: 20
+      line 50: 28
+      line 51: 32
+      line 48: 63
+      line 51: 68
+      line 53: 103
+      line 51: 106
+      line 52: 107
+      line 54: 135
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         18      85     1 writer   Ljava/io/BufferedWriter;
+        107      28     1     e   Ljava/io/IOException;
+          0     136     0 number   I
+
+  static {};
+    Code:
+       0: ldc2_w        #42                 // double 10.0d
+       3: ldc2_w        #44                 // double 9.0d
+       6: invokestatic  #46                 // Method java/lang/Math.pow:(DD)D
+       9: d2i
+      10: putstatic     #3                  // Field MAX_NUMBER:I
+      13: new           #47                 // class java/util/Random
+      16: dup
+      17: invokespecial #48                 // Method java/util/Random."<init>":()V
+      20: putstatic     #2                  // Field random:Ljava/util/Random;
+      23: invokestatic  #49                 // Method loadGeneratedNumbersFromFile:()Ljava/util/Set;
+      26: putstatic     #6                  // Field generatedNumbers:Ljava/util/Set;
+      29: return
+    LineNumberTable:
+      line 10: 0
+      line 11: 13
+      line 16: 23
+      line 17: 29
+}

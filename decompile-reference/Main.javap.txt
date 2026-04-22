@@ -1,0 +1,501 @@
+Compiled from "Main.java"
+public class pwc.tax.crs.cli.Main {
+  private static final org.slf4j.Logger log;
+
+  private static final java.lang.String FILE_PATH;
+
+  public pwc.tax.crs.cli.Main();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+    LineNumberTable:
+      line 15: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lpwc/tax/crs/cli/Main;
+
+  public static void main(java.lang.String[]) throws java.io.IOException;
+    Code:
+       0: aload_0
+       1: arraylength
+       2: iconst_2
+       3: if_icmpeq     15
+       6: getstatic     #2                  // Field java/lang/System.out:Ljava/io/PrintStream;
+       9: ldc           #3                  // String Usage: java Main <type> <directory>
+      11: invokevirtual #4                  // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      14: return
+      15: aload_0
+      16: iconst_0
+      17: aaload
+      18: astore_1
+      19: aload_0
+      20: iconst_1
+      21: aaload
+      22: astore_2
+      23: aload_1
+      24: invokestatic  #5                  // Method isValidType:(Ljava/lang/String;)Z
+      27: ifne          39
+      30: getstatic     #2                  // Field java/lang/System.out:Ljava/io/PrintStream;
+      33: ldc           #6                  // String Invalid type. Only \'PERSON\', \'ORG\', and \'ORG_NO_PERSON\' are supported.
+      35: invokevirtual #4                  // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      38: return
+      39: new           #7                  // class java/io/File
+      42: dup
+      43: aload_2
+      44: invokespecial #8                  // Method java/io/File."<init>":(Ljava/lang/String;)V
+      47: astore_3
+      48: aload_3
+      49: invokevirtual #9                  // Method java/io/File.exists:()Z
+      52: ifne          81
+      55: getstatic     #2                  // Field java/lang/System.out:Ljava/io/PrintStream;
+      58: new           #10                 // class java/lang/StringBuilder
+      61: dup
+      62: invokespecial #11                 // Method java/lang/StringBuilder."<init>":()V
+      65: ldc           #12                 // String Directory does not exist:
+      67: invokevirtual #13                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      70: aload_2
+      71: invokevirtual #13                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      74: invokevirtual #14                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      77: invokevirtual #4                  // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      80: return
+      81: new           #7                  // class java/io/File
+      84: dup
+      85: aload_3
+      86: ldc           #15                 // String out
+      88: invokespecial #16                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+      91: astore        4
+      93: aload         4
+      95: invokevirtual #9                  // Method java/io/File.exists:()Z
+      98: ifne          107
+     101: aload         4
+     103: invokevirtual #17                 // Method java/io/File.mkdir:()Z
+     106: pop
+     107: aload_2
+     108: aload_1
+     109: aload         4
+     111: invokestatic  #18                 // Method printXlsxFilesInDirectory:(Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)V
+     114: return
+    LineNumberTable:
+      line 19: 0
+      line 20: 6
+      line 21: 14
+      line 24: 15
+      line 25: 19
+      line 27: 23
+      line 28: 30
+      line 29: 38
+      line 32: 39
+      line 33: 48
+      line 34: 55
+      line 35: 80
+      line 37: 81
+      line 38: 93
+      line 39: 101
+      line 43: 107
+      line 44: 114
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0     115     0  args   [Ljava/lang/String;
+         19      96     1  type   Ljava/lang/String;
+         23      92     2 directory   Ljava/lang/String;
+         48      67     3  file   Ljava/io/File;
+         93      22     4 outDir   Ljava/io/File;
+
+  private static boolean isValidType(java.lang.String);
+    Code:
+       0: iconst_3
+       1: anewarray     #19                 // class java/lang/String
+       4: dup
+       5: iconst_0
+       6: ldc           #20                 // String PERSON
+       8: aastore
+       9: dup
+      10: iconst_1
+      11: ldc           #21                 // String ORG
+      13: aastore
+      14: dup
+      15: iconst_2
+      16: ldc           #22                 // String ORG_NO_PERSON
+      18: aastore
+      19: astore_1
+      20: aload_1
+      21: astore_2
+      22: aload_2
+      23: arraylength
+      24: istore_3
+      25: iconst_0
+      26: istore        4
+      28: iload         4
+      30: iload_3
+      31: if_icmpge     57
+      34: aload_2
+      35: iload         4
+      37: aaload
+      38: astore        5
+      40: aload         5
+      42: aload_0
+      43: invokevirtual #23                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      46: ifeq          51
+      49: iconst_1
+      50: ireturn
+      51: iinc          4, 1
+      54: goto          28
+      57: iconst_0
+      58: ireturn
+    LineNumberTable:
+      line 47: 0
+      line 48: 20
+      line 49: 40
+      line 50: 49
+      line 48: 51
+      line 53: 57
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         40      11     5 validType   Ljava/lang/String;
+          0      59     0  type   Ljava/lang/String;
+         20      39     1 validTypes   [Ljava/lang/String;
+
+  private static int extractYear(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #24                 // Method java/time/LocalDate.parse:(Ljava/lang/CharSequence;)Ljava/time/LocalDate;
+       4: astore_1
+       5: aload_1
+       6: invokevirtual #25                 // Method java/time/LocalDate.getYear:()I
+       9: istore_2
+      10: iload_2
+      11: ireturn
+    LineNumberTable:
+      line 58: 0
+      line 61: 5
+      line 64: 10
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      12     0 dateString   Ljava/lang/String;
+          5       7     1  date   Ljava/time/LocalDate;
+         10       2     2  year   I
+
+  private static void printXlsxFilesInDirectory(java.lang.String, java.lang.String, java.io.File) throws java.io.IOException;
+    Code:
+       0: aload_1
+       1: invokestatic  #26                 // Method pwc/tax/crs/cli/enums/CrsAccountType.valueOf:(Ljava/lang/String;)Lpwc/tax/crs/cli/enums/CrsAccountType;
+       4: astore_3
+       5: new           #7                  // class java/io/File
+       8: dup
+       9: aload_0
+      10: invokespecial #8                  // Method java/io/File."<init>":(Ljava/lang/String;)V
+      13: astore        4
+      15: aload         4
+      17: invokedynamic #27,  0             // InvokeDynamic #0:accept:()Ljava/io/FilenameFilter;
+      22: invokevirtual #28                 // Method java/io/File.listFiles:(Ljava/io/FilenameFilter;)[Ljava/io/File;
+      25: astore        5
+      27: invokestatic  #29                 // Method getExecutionCount:()I
+      30: istore        6
+      32: aload         5
+      34: astore        7
+      36: aload         7
+      38: arraylength
+      39: istore        8
+      41: iconst_0
+      42: istore        9
+      44: iload         9
+      46: iload         8
+      48: if_icmpge     148
+      51: aload         7
+      53: iload         9
+      55: aaload
+      56: astore        10
+      58: getstatic     #30                 // Field log:Lorg/slf4j/Logger;
+      61: ldc           #31                 // String 开始处理{}
+      63: aload         10
+      65: invokevirtual #32                 // Method java/io/File.getName:()Ljava/lang/String;
+      68: invokeinterface #33,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+      73: aload         10
+      75: invokevirtual #34                 // Method java/io/File.toPath:()Ljava/nio/file/Path;
+      78: iconst_0
+      79: anewarray     #35                 // class java/nio/file/OpenOption
+      82: invokestatic  #36                 // Method java/nio/file/Files.newInputStream:(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/InputStream;
+      85: aload_3
+      86: iload         6
+      88: invokestatic  #37                 // Method pwc/tax/crs/cli/utils/CRSUtil.buildXml:(Ljava/io/InputStream;Lpwc/tax/crs/cli/enums/CrsAccountType;I)Lpwc/tax/crs/cli/dto/CrsResult;
+      91: astore        11
+      93: new           #7                  // class java/io/File
+      96: dup
+      97: aload_2
+      98: new           #10                 // class java/lang/StringBuilder
+     101: dup
+     102: invokespecial #11                 // Method java/lang/StringBuilder."<init>":()V
+     105: aload         11
+     107: invokevirtual #38                 // Method pwc/tax/crs/cli/dto/CrsResult.getMessageRefId:()Ljava/lang/String;
+     110: invokevirtual #13                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     113: ldc           #39                 // String .xml
+     115: invokevirtual #13                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     118: invokevirtual #14                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     121: invokespecial #16                 // Method java/io/File."<init>":(Ljava/io/File;Ljava/lang/String;)V
+     124: astore        12
+     126: aload         12
+     128: aload         11
+     130: invokevirtual #40                 // Method pwc/tax/crs/cli/dto/CrsResult.getXml:()Ljava/lang/String;
+     133: getstatic     #41                 // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+     136: invokestatic  #42                 // Method org/apache/commons/io/FileUtils.writeStringToFile:(Ljava/io/File;Ljava/lang/String;Ljava/nio/charset/Charset;)V
+     139: iinc          6, 1
+     142: iinc          9, 1
+     145: goto          44
+     148: getstatic     #30                 // Field log:Lorg/slf4j/Logger;
+     151: ldc           #43                 // String 当前的sn是{}
+     153: iload         6
+     155: invokestatic  #44                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     158: invokeinterface #33,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+     163: iload         6
+     165: invokestatic  #45                 // Method saveExecutionCount:(I)V
+     168: return
+    LineNumberTable:
+      line 69: 0
+      line 70: 5
+      line 71: 15
+      line 72: 27
+      line 73: 32
+      line 74: 58
+      line 75: 73
+      line 76: 93
+      line 77: 126
+      line 78: 139
+      line 73: 142
+      line 80: 148
+      line 81: 163
+      line 82: 168
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         93      49    11   res   Lpwc/tax/crs/cli/dto/CrsResult;
+        126      16    12 targetFile   Ljava/io/File;
+         58      84    10  file   Ljava/io/File;
+          0     169     0 directory   Ljava/lang/String;
+          0     169     1     t   Ljava/lang/String;
+          0     169     2 outDir   Ljava/io/File;
+          5     164     3  type   Lpwc/tax/crs/cli/enums/CrsAccountType;
+         15     154     4   dir   Ljava/io/File;
+         27     142     5 files   [Ljava/io/File;
+         32     137     6    sn   I
+
+  private static int getExecutionCount();
+    Code:
+       0: iconst_0
+       1: istore_0
+       2: new           #46                 // class java/io/BufferedReader
+       5: dup
+       6: new           #47                 // class java/io/FileReader
+       9: dup
+      10: ldc           #49                 // String sn.txt
+      12: invokespecial #50                 // Method java/io/FileReader."<init>":(Ljava/lang/String;)V
+      15: invokespecial #51                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+      18: astore_1
+      19: aconst_null
+      20: astore_2
+      21: aload_1
+      22: invokevirtual #52                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+      25: astore_3
+      26: aload_3
+      27: ifnull        35
+      30: aload_3
+      31: invokestatic  #53                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      34: istore_0
+      35: aload_1
+      36: ifnull        106
+      39: aload_2
+      40: ifnull        59
+      43: aload_1
+      44: invokevirtual #54                 // Method java/io/BufferedReader.close:()V
+      47: goto          106
+      50: astore_3
+      51: aload_2
+      52: aload_3
+      53: invokevirtual #56                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+      56: goto          106
+      59: aload_1
+      60: invokevirtual #54                 // Method java/io/BufferedReader.close:()V
+      63: goto          106
+      66: astore_3
+      67: aload_3
+      68: astore_2
+      69: aload_3
+      70: athrow
+      71: astore        4
+      73: aload_1
+      74: ifnull        103
+      77: aload_2
+      78: ifnull        99
+      81: aload_1
+      82: invokevirtual #54                 // Method java/io/BufferedReader.close:()V
+      85: goto          103
+      88: astore        5
+      90: aload_2
+      91: aload         5
+      93: invokevirtual #56                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+      96: goto          103
+      99: aload_1
+     100: invokevirtual #54                 // Method java/io/BufferedReader.close:()V
+     103: aload         4
+     105: athrow
+     106: goto          142
+     109: astore_1
+     110: goto          142
+     113: astore_1
+     114: getstatic     #60                 // Field java/lang/System.err:Ljava/io/PrintStream;
+     117: new           #10                 // class java/lang/StringBuilder
+     120: dup
+     121: invokespecial #11                 // Method java/lang/StringBuilder."<init>":()V
+     124: ldc           #61                 // String 读取执行计数时出错:
+     126: invokevirtual #13                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     129: aload_1
+     130: invokevirtual #62                 // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+     133: invokevirtual #13                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     136: invokevirtual #14                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     139: invokevirtual #4                  // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     142: iload_0
+     143: ireturn
+    Exception table:
+       from    to  target type
+          43    47    50   Class java/lang/Throwable
+          21    35    66   Class java/lang/Throwable
+          21    35    71   any
+          81    85    88   Class java/lang/Throwable
+          66    73    71   any
+           2   106   109   Class java/io/FileNotFoundException
+           2   106   113   Class java/io/IOException
+           2   106   113   Class java/lang/NumberFormatException
+    LineNumberTable:
+      line 85: 0
+      line 86: 2
+      line 87: 21
+      line 88: 26
+      line 89: 30
+      line 91: 35
+      line 86: 66
+      line 91: 71
+      line 96: 106
+      line 91: 109
+      line 96: 110
+      line 94: 113
+      line 95: 114
+      line 97: 142
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         26       9     3  line   Ljava/lang/String;
+         19      87     1 reader   Ljava/io/BufferedReader;
+        114      28     1     e   Ljava/lang/Exception;
+          2     142     0 count   I
+
+  private static void saveExecutionCount(int);
+    Code:
+       0: new           #63                 // class java/io/BufferedWriter
+       3: dup
+       4: new           #64                 // class java/io/FileWriter
+       7: dup
+       8: ldc           #49                 // String sn.txt
+      10: invokespecial #65                 // Method java/io/FileWriter."<init>":(Ljava/lang/String;)V
+      13: invokespecial #66                 // Method java/io/BufferedWriter."<init>":(Ljava/io/Writer;)V
+      16: astore_1
+      17: aconst_null
+      18: astore_2
+      19: aload_1
+      20: iload_0
+      21: invokestatic  #67                 // Method java/lang/Integer.toString:(I)Ljava/lang/String;
+      24: invokevirtual #68                 // Method java/io/BufferedWriter.write:(Ljava/lang/String;)V
+      27: aload_1
+      28: ifnull        98
+      31: aload_2
+      32: ifnull        51
+      35: aload_1
+      36: invokevirtual #69                 // Method java/io/BufferedWriter.close:()V
+      39: goto          98
+      42: astore_3
+      43: aload_2
+      44: aload_3
+      45: invokevirtual #56                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+      48: goto          98
+      51: aload_1
+      52: invokevirtual #69                 // Method java/io/BufferedWriter.close:()V
+      55: goto          98
+      58: astore_3
+      59: aload_3
+      60: astore_2
+      61: aload_3
+      62: athrow
+      63: astore        4
+      65: aload_1
+      66: ifnull        95
+      69: aload_2
+      70: ifnull        91
+      73: aload_1
+      74: invokevirtual #69                 // Method java/io/BufferedWriter.close:()V
+      77: goto          95
+      80: astore        5
+      82: aload_2
+      83: aload         5
+      85: invokevirtual #56                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+      88: goto          95
+      91: aload_1
+      92: invokevirtual #69                 // Method java/io/BufferedWriter.close:()V
+      95: aload         4
+      97: athrow
+      98: goto          130
+     101: astore_1
+     102: getstatic     #60                 // Field java/lang/System.err:Ljava/io/PrintStream;
+     105: new           #10                 // class java/lang/StringBuilder
+     108: dup
+     109: invokespecial #11                 // Method java/lang/StringBuilder."<init>":()V
+     112: ldc           #70                 // String 保存执行计数时出错:
+     114: invokevirtual #13                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     117: aload_1
+     118: invokevirtual #71                 // Method java/io/IOException.getMessage:()Ljava/lang/String;
+     121: invokevirtual #13                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     124: invokevirtual #14                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     127: invokevirtual #4                  // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     130: return
+    Exception table:
+       from    to  target type
+          35    39    42   Class java/lang/Throwable
+          19    27    58   Class java/lang/Throwable
+          19    27    63   any
+          73    77    80   Class java/lang/Throwable
+          58    65    63   any
+           0    98   101   Class java/io/IOException
+    LineNumberTable:
+      line 101: 0
+      line 102: 19
+      line 103: 27
+      line 101: 58
+      line 103: 63
+      line 105: 98
+      line 103: 101
+      line 104: 102
+      line 106: 130
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         17      81     1 writer   Ljava/io/BufferedWriter;
+        102      28     1     e   Ljava/io/IOException;
+          0     131     0 count   I
+
+  private static boolean lambda$printXlsxFilesInDirectory$0(java.io.File, java.lang.String);
+    Code:
+       0: aload_1
+       1: ldc           #72                 // String .xlsx
+       3: invokevirtual #73                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       6: ireturn
+    LineNumberTable:
+      line 71: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       7     0  dir1   Ljava/io/File;
+          0       7     1  name   Ljava/lang/String;
+
+  static {};
+    Code:
+       0: ldc           #48                 // class pwc/tax/crs/cli/Main
+       2: invokestatic  #74                 // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+       5: putstatic     #30                 // Field log:Lorg/slf4j/Logger;
+       8: return
+    LineNumberTable:
+      line 14: 0
+}

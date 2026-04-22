@@ -1,0 +1,3407 @@
+Compiled from "CRSXMLBuilderUtil.java"
+public class pwc.tax.crs.cli.utils.CRSXMLBuilderUtil {
+  private static final org.slf4j.Logger log;
+
+  public static final java.lang.String STC;
+
+  public static final java.lang.String CNCRS;
+
+  public static final java.lang.String ISO;
+
+  public static final java.lang.String STF;
+
+  public static final java.lang.String RES;
+
+  public static javax.xml.parsers.DocumentBuilderFactory factory;
+
+  public static javax.xml.parsers.DocumentBuilder builder;
+
+  public pwc.tax.crs.cli.utils.CRSXMLBuilderUtil();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+    LineNumberTable:
+      line 31: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lpwc/tax/crs/cli/utils/CRSXMLBuilderUtil;
+
+  public static org.w3c.dom.Document getDocument();
+    Code:
+       0: getstatic     #2                  // Field builder:Ljavax/xml/parsers/DocumentBuilder;
+       3: invokevirtual #3                  // Method javax/xml/parsers/DocumentBuilder.newDocument:()Lorg/w3c/dom/Document;
+       6: astore_0
+       7: aload_0
+       8: iconst_1
+       9: invokeinterface #4,  2            // InterfaceMethod org/w3c/dom/Document.setXmlStandalone:(Z)V
+      14: aload_0
+      15: areturn
+    LineNumberTable:
+      line 52: 0
+      line 53: 7
+      line 54: 14
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          7       9     0 document   Lorg/w3c/dom/Document;
+
+  public static org.w3c.dom.Element builderCNCRS(org.w3c.dom.Document);
+    Code:
+       0: aload_0
+       1: ldc           #5                  // String cncrs:CNCRS
+       3: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+       8: astore_1
+       9: aload_1
+      10: ldc           #7                  // String xmlns:cncrs
+      12: ldc           #9                  // String http://aeoi.chinatax.gov.cn/crs/cncrs/v1
+      14: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+      19: aload_1
+      20: ldc           #11                 // String xmlns:stc
+      22: ldc           #12                 // String http://aeoi.chinatax.gov.cn/crs/stctypes/v1
+      24: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+      29: aload_1
+      30: ldc           #13                 // String version
+      32: ldc           #14                 // String 1.0
+      34: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+      39: aload_0
+      40: aload_1
+      41: invokeinterface #15,  2           // InterfaceMethod org/w3c/dom/Document.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+      46: pop
+      47: aload_1
+      48: areturn
+    LineNumberTable:
+      line 58: 0
+      line 59: 9
+      line 60: 19
+      line 61: 29
+      line 62: 39
+      line 63: 47
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      49     0 document   Lorg/w3c/dom/Document;
+          9      40     1 element   Lorg/w3c/dom/Element;
+
+  public static void builderMessageHeader(org.w3c.dom.Element, org.w3c.dom.Document, pwc.tax.crs.cli.entity.CrsAccountInfo);
+    Code:
+       0: aload_1
+       1: ldc           #16                 // String cncrs:MessageHeader
+       3: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+       8: astore_3
+       9: aload_1
+      10: ldc           #17                 // String cncrs:ReportingID
+      12: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      17: astore        4
+      19: aload_1
+      20: ldc           #18                 // String cncrs:FIID
+      22: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      27: astore        5
+      29: aload_1
+      30: ldc           #19                 // String cncrs:ReportingType
+      32: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      37: astore        6
+      39: aload_1
+      40: ldc           #20                 // String cncrs:MessageRefId
+      42: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      47: astore        7
+      49: aload_1
+      50: ldc           #21                 // String cncrs:ReportingPeriod
+      52: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      57: astore        8
+      59: aload_1
+      60: ldc           #22                 // String cncrs:MessageTypeIndic
+      62: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      67: astore        9
+      69: aload_1
+      70: ldc           #23                 // String cncrs:Tmstp
+      72: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      77: astore        10
+      79: aload         4
+      81: aload_2
+      82: invokevirtual #24                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getReportingId:()Ljava/lang/String;
+      85: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      90: aload         5
+      92: aload_2
+      93: invokevirtual #26                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getFiid:()Ljava/lang/String;
+      96: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     101: aload         6
+     103: aload_2
+     104: invokevirtual #27                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getReportingType:()Ljava/lang/String;
+     107: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     112: aload         7
+     114: aload_2
+     115: invokevirtual #28                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getMessageRefId:()Ljava/lang/String;
+     118: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     123: aload         8
+     125: aload_2
+     126: invokevirtual #29                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getReportingPeriod:()Ljava/lang/String;
+     129: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     134: aload         9
+     136: aload_2
+     137: invokevirtual #30                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getMessageTypeIndic:()Ljava/lang/String;
+     140: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     145: new           #31                 // class java/text/SimpleDateFormat
+     148: dup
+     149: ldc           #32                 // String yyyy-MM-dd\'T\'HH:mm:ss
+     151: invokespecial #33                 // Method java/text/SimpleDateFormat."<init>":(Ljava/lang/String;)V
+     154: astore        11
+     156: aload         10
+     158: aload         11
+     160: new           #34                 // class java/util/Date
+     163: dup
+     164: invokespecial #35                 // Method java/util/Date."<init>":()V
+     167: invokevirtual #36                 // Method java/text/SimpleDateFormat.format:(Ljava/util/Date;)Ljava/lang/String;
+     170: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     175: aload_3
+     176: aload         4
+     178: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     183: pop
+     184: aload_3
+     185: aload         5
+     187: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     192: pop
+     193: aload_3
+     194: aload         6
+     196: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     201: pop
+     202: aload_3
+     203: aload         7
+     205: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     210: pop
+     211: aload_3
+     212: aload         8
+     214: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     219: pop
+     220: aload_3
+     221: aload         9
+     223: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     228: pop
+     229: aload_3
+     230: aload         10
+     232: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     237: pop
+     238: aload_0
+     239: aload_3
+     240: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     245: pop
+     246: return
+    LineNumberTable:
+      line 69: 0
+      line 70: 9
+      line 71: 19
+      line 72: 29
+      line 73: 39
+      line 74: 49
+      line 75: 59
+      line 76: 69
+      line 78: 79
+      line 79: 90
+      line 80: 101
+      line 82: 112
+      line 83: 123
+      line 84: 134
+      line 85: 145
+      line 86: 156
+      line 88: 175
+      line 89: 184
+      line 90: 193
+      line 91: 202
+      line 92: 211
+      line 93: 220
+      line 94: 229
+      line 96: 238
+      line 97: 246
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0     247     0 cncrs   Lorg/w3c/dom/Element;
+          0     247     1 document   Lorg/w3c/dom/Document;
+          0     247     2 accountInfo   Lpwc/tax/crs/cli/entity/CrsAccountInfo;
+          9     238     3 messageHeader   Lorg/w3c/dom/Element;
+         19     228     4 reportingId   Lorg/w3c/dom/Element;
+         29     218     5  fiId   Lorg/w3c/dom/Element;
+         39     208     6 reportingType   Lorg/w3c/dom/Element;
+         49     198     7 messageRefId   Lorg/w3c/dom/Element;
+         59     188     8 reportingPeriod   Lorg/w3c/dom/Element;
+         69     178     9 messageTypeIndic   Lorg/w3c/dom/Element;
+         79     168    10 tmstp   Lorg/w3c/dom/Element;
+        156      91    11 format   Ljava/text/SimpleDateFormat;
+
+  public static void builderReportingGroup(org.w3c.dom.Element, org.w3c.dom.Document, pwc.tax.crs.cli.entity.CrsAccountInfo, pwc.tax.crs.cli.entity.CrsControllingPersonInfo);
+    Code:
+       0: aload_1
+       1: ldc           #38                 // String cncrs:ReportingGroup
+       3: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+       8: astore        4
+      10: aload_0
+      11: aload         4
+      13: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+      18: pop
+      19: aload_1
+      20: ldc           #39                 // String cncrs:AccountReport
+      22: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      27: astore        5
+      29: aload         4
+      31: aload         5
+      33: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+      38: pop
+      39: aload_1
+      40: ldc           #40                 // String cncrs:DocSpec
+      42: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      47: astore        6
+      49: aload_1
+      50: ldc           #41                 // String stc:DocRefId
+      52: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      57: astore        7
+      59: aload_1
+      60: ldc           #42                 // String stc:DocTypeIndic
+      62: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      67: astore        8
+      69: aload         7
+      71: new           #43                 // class java/lang/StringBuilder
+      74: dup
+      75: invokespecial #44                 // Method java/lang/StringBuilder."<init>":()V
+      78: ldc           #45                 // String CN
+      80: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      83: aload_2
+      84: invokevirtual #29                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getReportingPeriod:()Ljava/lang/String;
+      87: iconst_0
+      88: iconst_4
+      89: invokevirtual #47                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+      92: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      95: aload_2
+      96: invokevirtual #26                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getFiid:()Ljava/lang/String;
+      99: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     102: ldc           #48                 // String 0
+     104: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     107: aload_2
+     108: invokevirtual #28                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getMessageRefId:()Ljava/lang/String;
+     111: bipush        21
+     113: invokevirtual #49                 // Method java/lang/String.substring:(I)Ljava/lang/String;
+     116: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     119: invokevirtual #50                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     122: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     127: aload         8
+     129: ldc           #51                 // String R1
+     131: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     136: aload         6
+     138: aload         7
+     140: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     145: pop
+     146: aload         6
+     148: aload         8
+     150: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     155: pop
+     156: aload_1
+     157: ldc           #52                 // String cncrs:AccountNumber
+     159: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     164: astore        9
+     166: aload         9
+     168: aload_2
+     169: invokevirtual #53                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getAccountNumber:()Ljava/lang/String;
+     172: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     177: aload_1
+     178: ldc           #54                 // String cncrs:ClosedAccount
+     180: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     185: astore        10
+     187: aload         10
+     189: aload_2
+     190: invokevirtual #55                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getClosedAccount:()Ljava/lang/String;
+     193: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     198: aload_1
+     199: ldc           #56                 // String cncrs:DueDiligenceInd
+     201: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     206: astore        11
+     208: aload         11
+     210: aload_2
+     211: invokevirtual #57                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDueDiligenceInd:()Ljava/lang/String;
+     214: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     219: aload_1
+     220: ldc           #58                 // String cncrs:SelfCertification
+     222: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     227: astore        12
+     229: aload         12
+     231: aload_2
+     232: invokevirtual #59                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getSelfCertification:()Ljava/lang/String;
+     235: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     240: aload_1
+     241: ldc           #60                 // String cncrs:AccountBalance
+     243: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     248: astore        13
+     250: aload         13
+     252: ldc           #61                 // String currCode
+     254: aload_2
+     255: invokevirtual #62                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getBalanceCurrCode:()Ljava/lang/String;
+     258: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     263: aload         13
+     265: aload_2
+     266: invokevirtual #63                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getAccountBalance:()Ljava/lang/String;
+     269: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     274: aload_1
+     275: ldc           #64                 // String cncrs:AccountHolderType
+     277: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     282: astore        14
+     284: aload         14
+     286: aload_2
+     287: invokevirtual #65                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getAccountHolderType:()Ljava/lang/String;
+     290: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     295: aload_1
+     296: ldc           #66                 // String cncrs:OpeningFIName
+     298: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     303: astore        15
+     305: aload         15
+     307: aload_2
+     308: invokevirtual #67                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOpenningFiName:()Ljava/lang/String;
+     311: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     316: aload         5
+     318: aload         6
+     320: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     325: pop
+     326: aload         5
+     328: aload         9
+     330: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     335: pop
+     336: aload         5
+     338: aload         10
+     340: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     345: pop
+     346: aload         5
+     348: aload         11
+     350: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     355: pop
+     356: aload         5
+     358: aload         12
+     360: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     365: pop
+     366: aload         5
+     368: aload         13
+     370: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     375: pop
+     376: aload         5
+     378: aload         14
+     380: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     385: pop
+     386: aload         5
+     388: aload         15
+     390: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     395: pop
+     396: aload_2
+     397: invokevirtual #68                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDividend:()Ljava/lang/String;
+     400: ifnull        521
+     403: ldc           #48                 // String 0
+     405: aload_2
+     406: invokevirtual #68                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDividend:()Ljava/lang/String;
+     409: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     412: ifne          521
+     415: aload_2
+     416: invokevirtual #68                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDividend:()Ljava/lang/String;
+     419: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     422: ifne          521
+     425: aload_1
+     426: ldc           #71                 // String cncrs:Payment
+     428: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     433: astore        16
+     435: aload_1
+     436: ldc           #72                 // String cncrs:PaymentType
+     438: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     443: astore        17
+     445: aload         17
+     447: ldc           #73                 // String CRS501
+     449: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     454: aload_1
+     455: ldc           #74                 // String cncrs:PaymentAmnt
+     457: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     462: astore        18
+     464: aload         18
+     466: ldc           #61                 // String currCode
+     468: aload_2
+     469: invokevirtual #75                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDividendCurrCode:()Ljava/lang/String;
+     472: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     477: aload         18
+     479: aload_2
+     480: invokevirtual #68                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDividend:()Ljava/lang/String;
+     483: invokestatic  #76                 // Method roundToTwoDecimalPlaces:(Ljava/lang/String;)Ljava/lang/String;
+     486: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     491: aload         16
+     493: aload         17
+     495: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     500: pop
+     501: aload         16
+     503: aload         18
+     505: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     510: pop
+     511: aload         5
+     513: aload         16
+     515: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     520: pop
+     521: aload_2
+     522: invokevirtual #77                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getInterest:()Ljava/lang/String;
+     525: ifnull        646
+     528: ldc           #48                 // String 0
+     530: aload_2
+     531: invokevirtual #77                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getInterest:()Ljava/lang/String;
+     534: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     537: ifne          646
+     540: aload_2
+     541: invokevirtual #77                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getInterest:()Ljava/lang/String;
+     544: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     547: ifne          646
+     550: aload_1
+     551: ldc           #71                 // String cncrs:Payment
+     553: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     558: astore        16
+     560: aload_1
+     561: ldc           #72                 // String cncrs:PaymentType
+     563: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     568: astore        17
+     570: aload         17
+     572: ldc           #78                 // String CRS502
+     574: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     579: aload_1
+     580: ldc           #74                 // String cncrs:PaymentAmnt
+     582: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     587: astore        18
+     589: aload         18
+     591: ldc           #61                 // String currCode
+     593: aload_2
+     594: invokevirtual #79                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getInterestCurrCode:()Ljava/lang/String;
+     597: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     602: aload         18
+     604: aload_2
+     605: invokevirtual #77                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getInterest:()Ljava/lang/String;
+     608: invokestatic  #76                 // Method roundToTwoDecimalPlaces:(Ljava/lang/String;)Ljava/lang/String;
+     611: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     616: aload         16
+     618: aload         17
+     620: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     625: pop
+     626: aload         16
+     628: aload         18
+     630: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     635: pop
+     636: aload         5
+     638: aload         16
+     640: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     645: pop
+     646: aload_2
+     647: invokevirtual #80                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getProceeds:()Ljava/lang/String;
+     650: ifnull        771
+     653: ldc           #48                 // String 0
+     655: aload_2
+     656: invokevirtual #80                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getProceeds:()Ljava/lang/String;
+     659: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     662: ifne          771
+     665: aload_2
+     666: invokevirtual #80                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getProceeds:()Ljava/lang/String;
+     669: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     672: ifne          771
+     675: aload_1
+     676: ldc           #71                 // String cncrs:Payment
+     678: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     683: astore        16
+     685: aload_1
+     686: ldc           #72                 // String cncrs:PaymentType
+     688: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     693: astore        17
+     695: aload         17
+     697: ldc           #81                 // String CRS503
+     699: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     704: aload_1
+     705: ldc           #74                 // String cncrs:PaymentAmnt
+     707: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     712: astore        18
+     714: aload         18
+     716: ldc           #61                 // String currCode
+     718: aload_2
+     719: invokevirtual #82                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getProceedsCurrCode:()Ljava/lang/String;
+     722: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     727: aload         18
+     729: aload_2
+     730: invokevirtual #80                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getProceeds:()Ljava/lang/String;
+     733: invokestatic  #76                 // Method roundToTwoDecimalPlaces:(Ljava/lang/String;)Ljava/lang/String;
+     736: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     741: aload         16
+     743: aload         17
+     745: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     750: pop
+     751: aload         16
+     753: aload         18
+     755: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     760: pop
+     761: aload         5
+     763: aload         16
+     765: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     770: pop
+     771: aload_2
+     772: invokevirtual #83                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOthers:()Ljava/lang/String;
+     775: ifnull        896
+     778: ldc           #48                 // String 0
+     780: aload_2
+     781: invokevirtual #83                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOthers:()Ljava/lang/String;
+     784: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     787: ifne          896
+     790: aload_2
+     791: invokevirtual #83                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOthers:()Ljava/lang/String;
+     794: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     797: ifne          896
+     800: aload_1
+     801: ldc           #71                 // String cncrs:Payment
+     803: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     808: astore        16
+     810: aload_1
+     811: ldc           #72                 // String cncrs:PaymentType
+     813: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     818: astore        17
+     820: aload         17
+     822: ldc           #84                 // String CRS504
+     824: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     829: aload_1
+     830: ldc           #74                 // String cncrs:PaymentAmnt
+     832: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     837: astore        18
+     839: aload         18
+     841: ldc           #61                 // String currCode
+     843: aload_2
+     844: invokevirtual #85                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOthersCurrCode:()Ljava/lang/String;
+     847: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     852: aload         18
+     854: aload_2
+     855: invokevirtual #83                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOthers:()Ljava/lang/String;
+     858: invokestatic  #76                 // Method roundToTwoDecimalPlaces:(Ljava/lang/String;)Ljava/lang/String;
+     861: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     866: aload         16
+     868: aload         17
+     870: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     875: pop
+     876: aload         16
+     878: aload         18
+     880: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     885: pop
+     886: aload         5
+     888: aload         16
+     890: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     895: pop
+     896: aload_1
+     897: ldc           #86                 // String cncrs:AccountHolder
+     899: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     904: astore        16
+     906: ldc           #87                 // String CRS100
+     908: aload_2
+     909: invokevirtual #65                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getAccountHolderType:()Ljava/lang/String;
+     912: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     915: ifeq          928
+     918: aload         16
+     920: aload_1
+     921: aload_2
+     922: invokestatic  #88                 // Method builderAccountHolderIndividual:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/entity/CrsAccountInfo;)V
+     925: goto          935
+     928: aload         16
+     930: aload_1
+     931: aload_2
+     932: invokestatic  #89                 // Method builderAccountHolderOrg:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/entity/CrsAccountInfo;)V
+     935: aload         5
+     937: aload         16
+     939: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     944: pop
+     945: ldc           #90                 // String CRS101
+     947: aload_2
+     948: invokevirtual #65                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getAccountHolderType:()Ljava/lang/String;
+     951: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     954: ifeq          984
+     957: aload_1
+     958: ldc           #91                 // String cncrs:ControllingPerson
+     960: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     965: astore        17
+     967: aload         17
+     969: aload_1
+     970: aload_3
+     971: invokestatic  #92                 // Method builderControllingPerson:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/entity/CrsControllingPersonInfo;)V
+     974: aload         5
+     976: aload         17
+     978: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     983: pop
+     984: return
+    LineNumberTable:
+      line 102: 0
+      line 103: 10
+      line 105: 19
+      line 106: 29
+      line 108: 39
+      line 109: 49
+      line 110: 59
+      line 113: 69
+      line 114: 108
+      line 113: 122
+      line 116: 127
+      line 117: 136
+      line 118: 146
+      line 120: 156
+      line 121: 166
+      line 123: 177
+      line 124: 187
+      line 126: 198
+      line 127: 208
+      line 129: 219
+      line 130: 229
+      line 132: 240
+      line 133: 250
+      line 134: 263
+      line 136: 274
+      line 137: 284
+      line 139: 295
+      line 140: 305
+      line 142: 316
+      line 143: 326
+      line 144: 336
+      line 145: 346
+      line 146: 356
+      line 147: 366
+      line 148: 376
+      line 149: 386
+      line 151: 396
+      line 152: 425
+      line 153: 435
+      line 154: 445
+      line 155: 454
+      line 156: 464
+      line 157: 477
+      line 158: 491
+      line 159: 501
+      line 160: 511
+      line 162: 521
+      line 163: 550
+      line 164: 560
+      line 165: 570
+      line 166: 579
+      line 167: 589
+      line 168: 602
+      line 169: 616
+      line 170: 626
+      line 171: 636
+      line 173: 646
+      line 174: 675
+      line 175: 685
+      line 176: 695
+      line 177: 704
+      line 178: 714
+      line 179: 727
+      line 180: 741
+      line 181: 751
+      line 182: 761
+      line 184: 771
+      line 185: 800
+      line 186: 810
+      line 187: 820
+      line 188: 829
+      line 189: 839
+      line 190: 852
+      line 191: 866
+      line 192: 876
+      line 193: 886
+      line 195: 896
+      line 196: 906
+      line 197: 918
+      line 199: 928
+      line 201: 935
+      line 202: 945
+      line 203: 957
+      line 204: 967
+      line 205: 974
+      line 208: 984
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+        435      86    16 payment1   Lorg/w3c/dom/Element;
+        445      76    17 paymentType1   Lorg/w3c/dom/Element;
+        464      57    18 paymentAmnt1   Lorg/w3c/dom/Element;
+        560      86    16 payment2   Lorg/w3c/dom/Element;
+        570      76    17 paymentType2   Lorg/w3c/dom/Element;
+        589      57    18 paymentAmnt2   Lorg/w3c/dom/Element;
+        685      86    16 payment3   Lorg/w3c/dom/Element;
+        695      76    17 paymentType3   Lorg/w3c/dom/Element;
+        714      57    18 paymentAmnt3   Lorg/w3c/dom/Element;
+        810      86    16 payment4   Lorg/w3c/dom/Element;
+        820      76    17 paymentType4   Lorg/w3c/dom/Element;
+        839      57    18 paymentAmnt4   Lorg/w3c/dom/Element;
+        967      17    17 controllingPerson   Lorg/w3c/dom/Element;
+          0     985     0 cncrs   Lorg/w3c/dom/Element;
+          0     985     1 document   Lorg/w3c/dom/Document;
+          0     985     2 crsAccountInfo   Lpwc/tax/crs/cli/entity/CrsAccountInfo;
+          0     985     3 crsControllingPersonInfo   Lpwc/tax/crs/cli/entity/CrsControllingPersonInfo;
+         10     975     4 reportingGroup   Lorg/w3c/dom/Element;
+         29     956     5 accountReport   Lorg/w3c/dom/Element;
+         49     936     6 docSpec   Lorg/w3c/dom/Element;
+         59     926     7 docRefId   Lorg/w3c/dom/Element;
+         69     916     8 docTypeIndic   Lorg/w3c/dom/Element;
+        166     819     9 accountNumber   Lorg/w3c/dom/Element;
+        187     798    10 closedAccount   Lorg/w3c/dom/Element;
+        208     777    11 dueDiligenceInd   Lorg/w3c/dom/Element;
+        229     756    12 selfCertification   Lorg/w3c/dom/Element;
+        250     735    13 accountBalance   Lorg/w3c/dom/Element;
+        284     701    14 accountHolderType   Lorg/w3c/dom/Element;
+        305     680    15 openingFIName   Lorg/w3c/dom/Element;
+        906      79    16 accountHolder   Lorg/w3c/dom/Element;
+
+  private static void builderAccountHolderIndividual(org.w3c.dom.Element, org.w3c.dom.Document, pwc.tax.crs.cli.entity.CrsAccountInfo);
+    Code:
+       0: aload_1
+       1: ldc           #93                 // String cncrs:Individual
+       3: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+       8: astore_3
+       9: aload_1
+      10: ldc           #94                 // String stc:Name
+      12: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      17: astore        4
+      19: aload         4
+      21: ldc           #95                 // String nameType
+      23: ldc           #96                 // String OECD202
+      25: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+      30: aload_1
+      31: ldc           #97                 // String stc:FirstName
+      33: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      38: astore        5
+      40: aload         5
+      42: aload_2
+      43: invokevirtual #98                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getFirstName:()Ljava/lang/String;
+      46: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      51: aload_1
+      52: ldc           #99                 // String stc:MiddleName
+      54: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      59: astore        6
+      61: aload         6
+      63: ldc           #100                // String
+      65: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      70: aload_1
+      71: ldc           #101                // String stc:LastName
+      73: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      78: astore        7
+      80: aload         7
+      82: aload_2
+      83: invokevirtual #102                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getLastName:()Ljava/lang/String;
+      86: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      91: aload_1
+      92: ldc           #103                // String stc:NameCN
+      94: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      99: astore        8
+     101: aload         8
+     103: aload_2
+     104: invokevirtual #104                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getNameCn:()Ljava/lang/String;
+     107: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     112: aload_1
+     113: ldc           #105                // String stc:NamePrefix
+     115: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     120: astore        9
+     122: aload         9
+     124: ldc           #100                // String
+     126: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     131: aload_1
+     132: ldc           #106                // String stc:PrecedingTitle
+     134: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     139: astore        10
+     141: aload         10
+     143: ldc           #100                // String
+     145: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     150: aload_1
+     151: ldc           #107                // String stc:Title
+     153: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     158: astore        11
+     160: aload         11
+     162: ldc           #100                // String
+     164: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     169: aload_1
+     170: ldc           #108                // String stc:GenerationIdentifier
+     172: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     177: astore        12
+     179: aload         12
+     181: ldc           #100                // String
+     183: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     188: aload_1
+     189: ldc           #109                // String stc:GeneralSuffix
+     191: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     196: astore        13
+     198: aload         13
+     200: ldc           #100                // String
+     202: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     207: aload         4
+     209: aload         5
+     211: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     216: pop
+     217: aload         4
+     219: aload         6
+     221: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     226: pop
+     227: aload         4
+     229: aload         7
+     231: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     236: pop
+     237: aload         4
+     239: aload         8
+     241: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     246: pop
+     247: aload         4
+     249: aload         9
+     251: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     256: pop
+     257: aload         4
+     259: aload         10
+     261: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     266: pop
+     267: aload         4
+     269: aload         11
+     271: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     276: pop
+     277: aload         4
+     279: aload         12
+     281: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     286: pop
+     287: aload         4
+     289: aload         13
+     291: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     296: pop
+     297: aload_3
+     298: aload         4
+     300: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     305: pop
+     306: aload_1
+     307: ldc           #110                // String stc:Gender
+     309: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     314: astore        14
+     316: aload         14
+     318: aload_2
+     319: invokevirtual #111                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getGender:()Ljava/lang/String;
+     322: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     327: aload_3
+     328: aload         14
+     330: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     335: pop
+     336: aload_1
+     337: ldc           #112                // String stc:Address
+     339: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     344: astore        15
+     346: aload         15
+     348: ldc           #113                // String legalAddressType
+     350: aload_2
+     351: invokevirtual #114                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getLegalAddressType:()Ljava/lang/String;
+     354: ldc           #115                // String :
+     356: invokevirtual #116                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+     359: iconst_0
+     360: aaload
+     361: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     366: aload_3
+     367: aload         15
+     369: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     374: pop
+     375: new           #117                // class pwc/tax/crs/cli/dto/CrsAddressDto
+     378: dup
+     379: invokespecial #118                // Method pwc/tax/crs/cli/dto/CrsAddressDto."<init>":()V
+     382: astore        16
+     384: aload_2
+     385: aload         16
+     387: iconst_0
+     388: anewarray     #119                // class java/lang/String
+     391: invokestatic  #120                // Method cn/hutool/core/bean/BeanUtil.copyProperties:(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/String;)V
+     394: aload         15
+     396: aload_1
+     397: aload         16
+     399: invokestatic  #121                // Method builderAddress:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/dto/CrsAddressDto;)V
+     402: aload_2
+     403: invokevirtual #122                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getPhoneNo:()Ljava/lang/String;
+     406: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     409: ifeq          442
+     412: aload_1
+     413: ldc           #124                // String stc:PhoneNo
+     415: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     420: astore        17
+     422: aload         17
+     424: aload_2
+     425: invokevirtual #122                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getPhoneNo:()Ljava/lang/String;
+     428: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     433: aload_3
+     434: aload         17
+     436: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     441: pop
+     442: aload_1
+     443: ldc           #125                // String stc:IDType
+     445: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     450: astore        17
+     452: aload         17
+     454: aload_2
+     455: invokevirtual #126                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getIdType:()Ljava/lang/String;
+     458: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     463: aload_3
+     464: aload         17
+     466: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     471: pop
+     472: aload_1
+     473: ldc           #127                // String stc:IDNumber
+     475: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     480: astore        18
+     482: aload         18
+     484: aload_2
+     485: invokevirtual #128                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getIdNumber:()Ljava/lang/String;
+     488: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     493: aload_3
+     494: aload         18
+     496: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     501: pop
+     502: aload_2
+     503: invokevirtual #129                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode1:()Ljava/lang/String;
+     506: ifnull        603
+     509: aload_2
+     510: invokevirtual #129                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode1:()Ljava/lang/String;
+     513: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     516: ifne          603
+     519: aload_1
+     520: ldc           #130                // String stc:ResCountryCode
+     522: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     527: astore        19
+     529: aload         19
+     531: aload_2
+     532: invokevirtual #129                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode1:()Ljava/lang/String;
+     535: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     540: aload_1
+     541: ldc           #131                // String stc:TIN
+     543: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     548: astore        20
+     550: aload         20
+     552: ldc           #132                // String issuedBy
+     554: aload_2
+     555: invokevirtual #129                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode1:()Ljava/lang/String;
+     558: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     563: aload         20
+     565: ldc           #133                // String inType
+     567: ldc           #134                // String TIN
+     569: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     574: aload         20
+     576: aload_2
+     577: invokevirtual #135                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getTin1:()Ljava/lang/String;
+     580: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     585: aload_3
+     586: aload         19
+     588: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     593: pop
+     594: aload_3
+     595: aload         20
+     597: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     602: pop
+     603: aload_2
+     604: invokevirtual #136                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode2:()Ljava/lang/String;
+     607: ifnull        704
+     610: aload_2
+     611: invokevirtual #136                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode2:()Ljava/lang/String;
+     614: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     617: ifne          704
+     620: aload_1
+     621: ldc           #130                // String stc:ResCountryCode
+     623: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     628: astore        19
+     630: aload         19
+     632: aload_2
+     633: invokevirtual #136                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode2:()Ljava/lang/String;
+     636: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     641: aload_1
+     642: ldc           #131                // String stc:TIN
+     644: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     649: astore        20
+     651: aload         20
+     653: ldc           #132                // String issuedBy
+     655: aload_2
+     656: invokevirtual #136                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode2:()Ljava/lang/String;
+     659: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     664: aload         20
+     666: ldc           #133                // String inType
+     668: ldc           #134                // String TIN
+     670: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     675: aload         20
+     677: aload_2
+     678: invokevirtual #137                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getTin2:()Ljava/lang/String;
+     681: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     686: aload_3
+     687: aload         19
+     689: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     694: pop
+     695: aload_3
+     696: aload         20
+     698: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     703: pop
+     704: aload_2
+     705: invokevirtual #138                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode3:()Ljava/lang/String;
+     708: ifnull        805
+     711: aload_2
+     712: invokevirtual #138                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode3:()Ljava/lang/String;
+     715: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     718: ifne          805
+     721: aload_1
+     722: ldc           #130                // String stc:ResCountryCode
+     724: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     729: astore        19
+     731: aload         19
+     733: aload_2
+     734: invokevirtual #136                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode2:()Ljava/lang/String;
+     737: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     742: aload_1
+     743: ldc           #131                // String stc:TIN
+     745: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     750: astore        20
+     752: aload         20
+     754: ldc           #132                // String issuedBy
+     756: aload_2
+     757: invokevirtual #138                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode3:()Ljava/lang/String;
+     760: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     765: aload         20
+     767: ldc           #133                // String inType
+     769: ldc           #134                // String TIN
+     771: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     776: aload         20
+     778: aload_2
+     779: invokevirtual #139                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getTin3:()Ljava/lang/String;
+     782: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     787: aload_3
+     788: aload         19
+     790: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     795: pop
+     796: aload_3
+     797: aload         20
+     799: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     804: pop
+     805: aload_1
+     806: ldc           #140                // String stc:Nationality
+     808: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     813: astore        19
+     815: aload         19
+     817: aload_2
+     818: invokevirtual #141                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getNationality:()Ljava/lang/String;
+     821: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     826: aload_3
+     827: aload         19
+     829: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     834: pop
+     835: aload_1
+     836: ldc           #142                // String stc:BirthInfo
+     838: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     843: astore        20
+     845: new           #143                // class pwc/tax/crs/cli/dto/CrsBirthdayDto
+     848: dup
+     849: invokespecial #144                // Method pwc/tax/crs/cli/dto/CrsBirthdayDto."<init>":()V
+     852: astore        21
+     854: aload_2
+     855: aload         21
+     857: iconst_0
+     858: anewarray     #119                // class java/lang/String
+     861: invokestatic  #120                // Method cn/hutool/core/bean/BeanUtil.copyProperties:(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/String;)V
+     864: aload         20
+     866: aload_1
+     867: aload         21
+     869: invokestatic  #145                // Method builderBirthInfo:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/dto/CrsBirthdayDto;)V
+     872: aload_3
+     873: aload         20
+     875: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     880: pop
+     881: aload_0
+     882: aload_3
+     883: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     888: pop
+     889: return
+    LineNumberTable:
+      line 212: 0
+      line 213: 9
+      line 214: 19
+      line 215: 30
+      line 216: 40
+      line 217: 51
+      line 218: 61
+      line 219: 70
+      line 220: 80
+      line 221: 91
+      line 222: 101
+      line 223: 112
+      line 224: 122
+      line 225: 131
+      line 226: 141
+      line 227: 150
+      line 228: 160
+      line 229: 169
+      line 230: 179
+      line 231: 188
+      line 232: 198
+      line 233: 207
+      line 234: 217
+      line 235: 227
+      line 236: 237
+      line 237: 247
+      line 238: 257
+      line 239: 267
+      line 240: 277
+      line 241: 287
+      line 242: 297
+      line 243: 306
+      line 244: 316
+      line 245: 327
+      line 246: 336
+      line 247: 346
+      line 248: 366
+      line 249: 375
+      line 250: 384
+      line 251: 394
+      line 253: 402
+      line 254: 412
+      line 255: 422
+      line 256: 433
+      line 259: 442
+      line 260: 452
+      line 261: 463
+      line 263: 472
+      line 264: 482
+      line 265: 493
+      line 267: 502
+      line 268: 519
+      line 269: 529
+      line 270: 540
+      line 271: 550
+      line 272: 563
+      line 273: 574
+      line 274: 585
+      line 275: 594
+      line 277: 603
+      line 278: 620
+      line 279: 630
+      line 280: 641
+      line 281: 651
+      line 282: 664
+      line 283: 675
+      line 284: 686
+      line 285: 695
+      line 287: 704
+      line 288: 721
+      line 289: 731
+      line 290: 742
+      line 291: 752
+      line 292: 765
+      line 293: 776
+      line 294: 787
+      line 295: 796
+      line 298: 805
+      line 299: 815
+      line 300: 826
+      line 302: 835
+      line 303: 845
+      line 304: 854
+      line 305: 864
+      line 306: 872
+      line 308: 881
+      line 309: 889
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+        422      20    17 phoneNo   Lorg/w3c/dom/Element;
+        529      74    19 resCountryCode1   Lorg/w3c/dom/Element;
+        550      53    20   tin   Lorg/w3c/dom/Element;
+        630      74    19 resCountryCode   Lorg/w3c/dom/Element;
+        651      53    20   tin   Lorg/w3c/dom/Element;
+        731      74    19 resCountryCode   Lorg/w3c/dom/Element;
+        752      53    20   tin   Lorg/w3c/dom/Element;
+          0     890     0 accountHolder   Lorg/w3c/dom/Element;
+          0     890     1 document   Lorg/w3c/dom/Document;
+          0     890     2 crsAccountInfo   Lpwc/tax/crs/cli/entity/CrsAccountInfo;
+          9     881     3 individual   Lorg/w3c/dom/Element;
+         19     871     4  name   Lorg/w3c/dom/Element;
+         40     850     5 firstName   Lorg/w3c/dom/Element;
+         61     829     6 mmiddleName   Lorg/w3c/dom/Element;
+         80     810     7 lastName   Lorg/w3c/dom/Element;
+        101     789     8 nameCN   Lorg/w3c/dom/Element;
+        122     768     9 namePrefix   Lorg/w3c/dom/Element;
+        141     749    10 precedingTitle   Lorg/w3c/dom/Element;
+        160     730    11 title   Lorg/w3c/dom/Element;
+        179     711    12 generationIdentifier   Lorg/w3c/dom/Element;
+        198     692    13 generalSuffix   Lorg/w3c/dom/Element;
+        316     574    14 gender   Lorg/w3c/dom/Element;
+        346     544    15 address   Lorg/w3c/dom/Element;
+        384     506    16 crsAddressDto   Lpwc/tax/crs/cli/dto/CrsAddressDto;
+        452     438    17 idType   Lorg/w3c/dom/Element;
+        482     408    18 idNumber   Lorg/w3c/dom/Element;
+        815      75    19 nationality   Lorg/w3c/dom/Element;
+        845      45    20 birthInfo   Lorg/w3c/dom/Element;
+        854      36    21 birthdayDto   Lpwc/tax/crs/cli/dto/CrsBirthdayDto;
+
+  public static void builderAccountHolderOrg(org.w3c.dom.Element, org.w3c.dom.Document, pwc.tax.crs.cli.entity.CrsAccountInfo);
+    Code:
+       0: aload_1
+       1: ldc           #146                // String cncrs:Organisation
+       3: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+       8: astore_3
+       9: aload_1
+      10: ldc           #94                 // String stc:Name
+      12: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      17: astore        4
+      19: aload         4
+      21: ldc           #95                 // String nameType
+      23: ldc           #147                // String OECD205
+      25: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+      30: aload_1
+      31: ldc           #148                // String stc:OrganisationNameEN
+      33: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      38: astore        5
+      40: aload         5
+      42: aload_2
+      43: invokevirtual #149                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOrganisationNameEn:()Ljava/lang/String;
+      46: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      51: aload_1
+      52: ldc           #150                // String stc:OrganisationNameCN
+      54: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      59: astore        6
+      61: aload         6
+      63: aload_2
+      64: invokevirtual #151                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOrganisationNameCn:()Ljava/lang/String;
+      67: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      72: aload         4
+      74: aload         5
+      76: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+      81: pop
+      82: aload         4
+      84: aload         6
+      86: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+      91: pop
+      92: aload_1
+      93: ldc           #112                // String stc:Address
+      95: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     100: astore        7
+     102: aload         7
+     104: ldc           #113                // String legalAddressType
+     106: aload_2
+     107: invokevirtual #114                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getLegalAddressType:()Ljava/lang/String;
+     110: ldc           #115                // String :
+     112: invokevirtual #116                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+     115: iconst_0
+     116: aaload
+     117: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     122: new           #117                // class pwc/tax/crs/cli/dto/CrsAddressDto
+     125: dup
+     126: invokespecial #118                // Method pwc/tax/crs/cli/dto/CrsAddressDto."<init>":()V
+     129: astore        8
+     131: aload_2
+     132: aload         8
+     134: iconst_0
+     135: anewarray     #119                // class java/lang/String
+     138: invokestatic  #120                // Method cn/hutool/core/bean/BeanUtil.copyProperties:(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/String;)V
+     141: aload         7
+     143: aload_1
+     144: aload         8
+     146: invokestatic  #121                // Method builderAddress:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/dto/CrsAddressDto;)V
+     149: aload_3
+     150: aload         4
+     152: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     157: pop
+     158: aload_3
+     159: aload         7
+     161: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     166: pop
+     167: aload_2
+     168: invokevirtual #122                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getPhoneNo:()Ljava/lang/String;
+     171: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     174: ifeq          207
+     177: aload_1
+     178: ldc           #124                // String stc:PhoneNo
+     180: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     185: astore        9
+     187: aload         9
+     189: aload_2
+     190: invokevirtual #122                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getPhoneNo:()Ljava/lang/String;
+     193: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     198: aload_3
+     199: aload         9
+     201: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     206: pop
+     207: aload_2
+     208: invokevirtual #129                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode1:()Ljava/lang/String;
+     211: ifnull        308
+     214: aload_2
+     215: invokevirtual #129                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode1:()Ljava/lang/String;
+     218: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     221: ifne          308
+     224: aload_1
+     225: ldc           #130                // String stc:ResCountryCode
+     227: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     232: astore        9
+     234: aload         9
+     236: aload_2
+     237: invokevirtual #129                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode1:()Ljava/lang/String;
+     240: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     245: aload_1
+     246: ldc           #131                // String stc:TIN
+     248: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     253: astore        10
+     255: aload         10
+     257: ldc           #132                // String issuedBy
+     259: aload_2
+     260: invokevirtual #129                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode1:()Ljava/lang/String;
+     263: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     268: aload         10
+     270: ldc           #133                // String inType
+     272: ldc           #134                // String TIN
+     274: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     279: aload         10
+     281: aload_2
+     282: invokevirtual #135                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getTin1:()Ljava/lang/String;
+     285: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     290: aload_3
+     291: aload         9
+     293: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     298: pop
+     299: aload_3
+     300: aload         10
+     302: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     307: pop
+     308: aload_2
+     309: invokevirtual #136                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode2:()Ljava/lang/String;
+     312: ifnull        409
+     315: aload_2
+     316: invokevirtual #136                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode2:()Ljava/lang/String;
+     319: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     322: ifne          409
+     325: aload_1
+     326: ldc           #130                // String stc:ResCountryCode
+     328: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     333: astore        9
+     335: aload         9
+     337: aload_2
+     338: invokevirtual #136                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode2:()Ljava/lang/String;
+     341: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     346: aload_1
+     347: ldc           #131                // String stc:TIN
+     349: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     354: astore        10
+     356: aload         10
+     358: ldc           #132                // String issuedBy
+     360: aload_2
+     361: invokevirtual #136                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode2:()Ljava/lang/String;
+     364: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     369: aload         10
+     371: ldc           #133                // String inType
+     373: ldc           #134                // String TIN
+     375: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     380: aload         10
+     382: aload_2
+     383: invokevirtual #137                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getTin2:()Ljava/lang/String;
+     386: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     391: aload_3
+     392: aload         9
+     394: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     399: pop
+     400: aload_3
+     401: aload         10
+     403: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     408: pop
+     409: aload_2
+     410: invokevirtual #138                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode3:()Ljava/lang/String;
+     413: ifnull        510
+     416: aload_2
+     417: invokevirtual #138                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode3:()Ljava/lang/String;
+     420: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     423: ifne          510
+     426: aload_1
+     427: ldc           #130                // String stc:ResCountryCode
+     429: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     434: astore        9
+     436: aload         9
+     438: aload_2
+     439: invokevirtual #136                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode2:()Ljava/lang/String;
+     442: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     447: aload_1
+     448: ldc           #131                // String stc:TIN
+     450: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     455: astore        10
+     457: aload         10
+     459: ldc           #132                // String issuedBy
+     461: aload_2
+     462: invokevirtual #138                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getResCountryCode3:()Ljava/lang/String;
+     465: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     470: aload         10
+     472: ldc           #133                // String inType
+     474: ldc           #134                // String TIN
+     476: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     481: aload         10
+     483: aload_2
+     484: invokevirtual #139                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getTin3:()Ljava/lang/String;
+     487: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     492: aload_3
+     493: aload         9
+     495: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     500: pop
+     501: aload_3
+     502: aload         10
+     504: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     509: pop
+     510: ldc           #152                // String true
+     512: aload_2
+     513: invokevirtual #59                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getSelfCertification:()Ljava/lang/String;
+     516: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     519: ifeq          583
+     522: iconst_3
+     523: anewarray     #153                // class java/lang/CharSequence
+     526: dup
+     527: iconst_0
+     528: aload_2
+     529: invokevirtual #135                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getTin1:()Ljava/lang/String;
+     532: aastore
+     533: dup
+     534: iconst_1
+     535: aload_2
+     536: invokevirtual #137                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getTin2:()Ljava/lang/String;
+     539: aastore
+     540: dup
+     541: iconst_2
+     542: aload_2
+     543: invokevirtual #139                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getTin3:()Ljava/lang/String;
+     546: aastore
+     547: invokestatic  #154                // Method org/apache/commons/lang3/StringUtils.isAllBlank:([Ljava/lang/CharSequence;)Z
+     550: ifeq          583
+     553: aload_1
+     554: ldc           #155                // String stc:Explanation
+     556: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     561: astore        9
+     563: aload         9
+     565: aload_2
+     566: invokevirtual #156                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getExplanation:()Ljava/lang/String;
+     569: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     574: aload_3
+     575: aload         9
+     577: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     582: pop
+     583: aload_0
+     584: aload_3
+     585: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     590: pop
+     591: return
+    LineNumberTable:
+      line 313: 0
+      line 315: 9
+      line 316: 19
+      line 317: 30
+      line 318: 40
+      line 319: 51
+      line 320: 61
+      line 321: 72
+      line 322: 82
+      line 324: 92
+      line 325: 102
+      line 326: 122
+      line 327: 131
+      line 328: 141
+      line 331: 149
+      line 332: 158
+      line 334: 167
+      line 335: 177
+      line 336: 187
+      line 337: 198
+      line 340: 207
+      line 341: 224
+      line 342: 234
+      line 343: 245
+      line 344: 255
+      line 345: 268
+      line 346: 279
+      line 347: 290
+      line 348: 299
+      line 350: 308
+      line 351: 325
+      line 352: 335
+      line 353: 346
+      line 354: 356
+      line 355: 369
+      line 356: 380
+      line 357: 391
+      line 358: 400
+      line 360: 409
+      line 361: 426
+      line 362: 436
+      line 363: 447
+      line 364: 457
+      line 365: 470
+      line 366: 481
+      line 367: 492
+      line 368: 501
+      line 370: 510
+      line 371: 553
+      line 372: 563
+      line 373: 574
+      line 376: 583
+      line 377: 591
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+        187      20     9 phoneNo   Lorg/w3c/dom/Element;
+        234      74     9 resCountryCode1   Lorg/w3c/dom/Element;
+        255      53    10   tin   Lorg/w3c/dom/Element;
+        335      74     9 resCountryCode   Lorg/w3c/dom/Element;
+        356      53    10   tin   Lorg/w3c/dom/Element;
+        436      74     9 resCountryCode   Lorg/w3c/dom/Element;
+        457      53    10   tin   Lorg/w3c/dom/Element;
+        563      20     9 explanation   Lorg/w3c/dom/Element;
+          0     592     0 accountHolder   Lorg/w3c/dom/Element;
+          0     592     1 document   Lorg/w3c/dom/Document;
+          0     592     2 crsAccountInfo   Lpwc/tax/crs/cli/entity/CrsAccountInfo;
+          9     583     3 organisation   Lorg/w3c/dom/Element;
+         19     573     4  name   Lorg/w3c/dom/Element;
+         40     552     5 organisationNameEN   Lorg/w3c/dom/Element;
+         61     531     6 organisationNameCN   Lorg/w3c/dom/Element;
+        102     490     7 address   Lorg/w3c/dom/Element;
+        131     461     8 crsAddressDto   Lpwc/tax/crs/cli/dto/CrsAddressDto;
+
+  public static void builderAddress(org.w3c.dom.Element, org.w3c.dom.Document, pwc.tax.crs.cli.dto.CrsAddressDto);
+    Code:
+       0: aload_1
+       1: ldc           #157                // String stc:CountryCode
+       3: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+       8: astore_3
+       9: aload_3
+      10: aload_2
+      11: invokevirtual #158                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getCountryCode:()Ljava/lang/String;
+      14: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      19: aload_1
+      20: ldc           #159                // String stc:AddressEN
+      22: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      27: astore        4
+      29: aload_1
+      30: ldc           #160                // String stc:AddressFixEN
+      32: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      37: astore        5
+      39: aload_1
+      40: ldc           #161                // String stc:CityEN
+      42: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      47: astore        6
+      49: aload         6
+      51: aload_2
+      52: invokevirtual #162                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getCityEn:()Ljava/lang/String;
+      55: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      60: aload_1
+      61: ldc           #163                // String stc:Street
+      63: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      68: astore        7
+      70: aload         7
+      72: aload_2
+      73: invokevirtual #164                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getStreet:()Ljava/lang/String;
+      76: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      81: aload_1
+      82: ldc           #165                // String stc:BuildingIdentifier
+      84: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      89: astore        8
+      91: aload         8
+      93: aload_2
+      94: invokevirtual #166                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getBuildingIdentifier:()Ljava/lang/String;
+      97: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     102: aload_1
+     103: ldc           #167                // String stc:SuiteIdentifier
+     105: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     110: astore        9
+     112: aload         9
+     114: aload_2
+     115: invokevirtual #168                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getSuiteIdentifier:()Ljava/lang/String;
+     118: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     123: aload_1
+     124: ldc           #169                // String stc:FloorIdentifier
+     126: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     131: astore        10
+     133: aload         10
+     135: aload_2
+     136: invokevirtual #170                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getFloorIdentifier:()Ljava/lang/String;
+     139: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     144: aload_1
+     145: ldc           #171                // String stc:DistrictName
+     147: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     152: astore        11
+     154: aload         11
+     156: aload_2
+     157: invokevirtual #172                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getDistrictName:()Ljava/lang/String;
+     160: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     165: aload_1
+     166: ldc           #173                // String stc:POB
+     168: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     173: astore        12
+     175: aload         12
+     177: aload_2
+     178: invokevirtual #174                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getPob:()Ljava/lang/String;
+     181: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     186: aload_1
+     187: ldc           #175                // String stc:PostCode
+     189: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     194: astore        13
+     196: aload         13
+     198: aload_2
+     199: invokevirtual #176                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getPostCode:()Ljava/lang/String;
+     202: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     207: aload_1
+     208: ldc           #177                // String stc:CountrySubentity
+     210: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     215: astore        14
+     217: aload         14
+     219: aload_2
+     220: invokevirtual #178                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getCountrySubentity:()Ljava/lang/String;
+     223: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     228: aload         5
+     230: aload         6
+     232: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     237: pop
+     238: aload         7
+     240: invokeinterface #179,  1          // InterfaceMethod org/w3c/dom/Element.getTextContent:()Ljava/lang/String;
+     245: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     248: ifeq          261
+     251: aload         5
+     253: aload         7
+     255: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     260: pop
+     261: aload         8
+     263: invokeinterface #179,  1          // InterfaceMethod org/w3c/dom/Element.getTextContent:()Ljava/lang/String;
+     268: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     271: ifeq          284
+     274: aload         5
+     276: aload         8
+     278: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     283: pop
+     284: aload         9
+     286: invokeinterface #179,  1          // InterfaceMethod org/w3c/dom/Element.getTextContent:()Ljava/lang/String;
+     291: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     294: ifeq          307
+     297: aload         5
+     299: aload         9
+     301: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     306: pop
+     307: aload         10
+     309: invokeinterface #179,  1          // InterfaceMethod org/w3c/dom/Element.getTextContent:()Ljava/lang/String;
+     314: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     317: ifeq          330
+     320: aload         5
+     322: aload         10
+     324: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     329: pop
+     330: aload         11
+     332: invokeinterface #179,  1          // InterfaceMethod org/w3c/dom/Element.getTextContent:()Ljava/lang/String;
+     337: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     340: ifeq          353
+     343: aload         5
+     345: aload         11
+     347: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     352: pop
+     353: aload         12
+     355: invokeinterface #179,  1          // InterfaceMethod org/w3c/dom/Element.getTextContent:()Ljava/lang/String;
+     360: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     363: ifeq          376
+     366: aload         5
+     368: aload         12
+     370: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     375: pop
+     376: aload         13
+     378: invokeinterface #179,  1          // InterfaceMethod org/w3c/dom/Element.getTextContent:()Ljava/lang/String;
+     383: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     386: ifeq          399
+     389: aload         5
+     391: aload         13
+     393: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     398: pop
+     399: aload         14
+     401: invokeinterface #179,  1          // InterfaceMethod org/w3c/dom/Element.getTextContent:()Ljava/lang/String;
+     406: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     409: ifeq          422
+     412: aload         5
+     414: aload         14
+     416: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     421: pop
+     422: aload_1
+     423: ldc           #180                // String stc:AddressFreeEN
+     425: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     430: astore        15
+     432: aload         15
+     434: aload_2
+     435: invokevirtual #181                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getAddressFreeEn:()Ljava/lang/String;
+     438: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     443: aload         4
+     445: aload         5
+     447: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     452: pop
+     453: aload         4
+     455: aload         15
+     457: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     462: pop
+     463: aload_1
+     464: ldc           #182                // String stc:AddressCN
+     466: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     471: astore        16
+     473: aload_1
+     474: ldc           #183                // String stc:AddressFixCN
+     476: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     481: astore        17
+     483: aload_1
+     484: ldc           #184                // String stc:CityCN
+     486: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     491: astore        18
+     493: aload         18
+     495: aload_2
+     496: invokevirtual #185                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getCityCn:()Ljava/lang/String;
+     499: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     504: aload_1
+     505: ldc           #171                // String stc:DistrictName
+     507: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     512: astore        19
+     514: aload         19
+     516: aload_2
+     517: invokevirtual #186                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getDistrictNameCn:()Ljava/lang/String;
+     520: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     525: aload_1
+     526: ldc           #175                // String stc:PostCode
+     528: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     533: astore        20
+     535: aload         20
+     537: aload_2
+     538: invokevirtual #187                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getPostCodeCn:()Ljava/lang/String;
+     541: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     546: aload_1
+     547: ldc           #188                // String stc:Province
+     549: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     554: astore        21
+     556: aload         21
+     558: aload_2
+     559: invokevirtual #189                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getProvince:()Ljava/lang/String;
+     562: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     567: aload         17
+     569: aload         18
+     571: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     576: pop
+     577: aload         11
+     579: invokeinterface #179,  1          // InterfaceMethod org/w3c/dom/Element.getTextContent:()Ljava/lang/String;
+     584: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     587: ifeq          600
+     590: aload         17
+     592: aload         19
+     594: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     599: pop
+     600: aload         20
+     602: invokeinterface #179,  1          // InterfaceMethod org/w3c/dom/Element.getTextContent:()Ljava/lang/String;
+     607: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     610: ifeq          623
+     613: aload         17
+     615: aload         20
+     617: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     622: pop
+     623: aload         21
+     625: invokeinterface #179,  1          // InterfaceMethod org/w3c/dom/Element.getTextContent:()Ljava/lang/String;
+     630: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     633: ifeq          646
+     636: aload         17
+     638: aload         21
+     640: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     645: pop
+     646: aload_1
+     647: ldc           #190                // String stc:AddressFreeCN
+     649: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     654: astore        22
+     656: aload         22
+     658: aload_2
+     659: invokevirtual #191                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getAddressFreeCn:()Ljava/lang/String;
+     662: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     667: aload         16
+     669: aload         17
+     671: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     676: pop
+     677: aload         16
+     679: aload         22
+     681: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     686: pop
+     687: aload_0
+     688: aload_3
+     689: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     694: pop
+     695: aload_0
+     696: aload         4
+     698: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     703: pop
+     704: ldc           #45                 // String CN
+     706: aload_2
+     707: invokevirtual #158                // Method pwc/tax/crs/cli/dto/CrsAddressDto.getCountryCode:()Ljava/lang/String;
+     710: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     713: ifeq          725
+     716: aload_0
+     717: aload         16
+     719: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     724: pop
+     725: return
+    LineNumberTable:
+      line 380: 0
+      line 381: 9
+      line 382: 19
+      line 384: 29
+      line 385: 39
+      line 386: 49
+      line 387: 60
+      line 388: 70
+      line 389: 81
+      line 390: 91
+      line 391: 102
+      line 392: 112
+      line 393: 123
+      line 394: 133
+      line 395: 144
+      line 396: 154
+      line 397: 165
+      line 398: 175
+      line 399: 186
+      line 400: 196
+      line 401: 207
+      line 402: 217
+      line 403: 228
+      line 404: 238
+      line 405: 251
+      line 407: 261
+      line 408: 274
+      line 410: 284
+      line 411: 297
+      line 413: 307
+      line 414: 320
+      line 416: 330
+      line 417: 343
+      line 419: 353
+      line 420: 366
+      line 422: 376
+      line 423: 389
+      line 425: 399
+      line 426: 412
+      line 437: 422
+      line 438: 432
+      line 439: 443
+      line 440: 453
+      line 442: 463
+      line 443: 473
+      line 444: 483
+      line 445: 493
+      line 446: 504
+      line 447: 514
+      line 448: 525
+      line 449: 535
+      line 450: 546
+      line 451: 556
+      line 452: 567
+      line 453: 577
+      line 454: 590
+      line 456: 600
+      line 457: 613
+      line 459: 623
+      line 460: 636
+      line 465: 646
+      line 466: 656
+      line 467: 667
+      line 468: 677
+      line 470: 687
+      line 471: 695
+      line 472: 704
+      line 473: 716
+      line 475: 725
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0     726     0 adddress   Lorg/w3c/dom/Element;
+          0     726     1 document   Lorg/w3c/dom/Document;
+          0     726     2 crsAddressDto   Lpwc/tax/crs/cli/dto/CrsAddressDto;
+          9     717     3 countryCode   Lorg/w3c/dom/Element;
+         29     697     4 addressEN   Lorg/w3c/dom/Element;
+         39     687     5 addressFixEN   Lorg/w3c/dom/Element;
+         49     677     6 cityEN   Lorg/w3c/dom/Element;
+         70     656     7 street   Lorg/w3c/dom/Element;
+         91     635     8 buildingIdentifier   Lorg/w3c/dom/Element;
+        112     614     9 suiteIdentifier   Lorg/w3c/dom/Element;
+        133     593    10 floorIdentifier   Lorg/w3c/dom/Element;
+        154     572    11 districtName   Lorg/w3c/dom/Element;
+        175     551    12   pob   Lorg/w3c/dom/Element;
+        196     530    13 postCode   Lorg/w3c/dom/Element;
+        217     509    14 countrySubentity   Lorg/w3c/dom/Element;
+        432     294    15 addressFreeEN   Lorg/w3c/dom/Element;
+        473     253    16 addressCN   Lorg/w3c/dom/Element;
+        483     243    17 addressFixCN   Lorg/w3c/dom/Element;
+        493     233    18 cityCN   Lorg/w3c/dom/Element;
+        514     212    19 districtNameCN   Lorg/w3c/dom/Element;
+        535     191    20 postCodeCN   Lorg/w3c/dom/Element;
+        556     170    21 provinceCN   Lorg/w3c/dom/Element;
+        656      70    22 addressFreeCN   Lorg/w3c/dom/Element;
+
+  public static java.lang.String buildPersonXml(java.util.List<pwc.tax.crs.cli.entity.CrsAccountInfo>, pwc.tax.crs.cli.dto.CrsHeaderDto) throws javax.xml.transform.TransformerException, java.io.IOException;
+    Code:
+       0: invokestatic  #192                // Method getDocument:()Lorg/w3c/dom/Document;
+       3: astore_2
+       4: aload_2
+       5: invokestatic  #193                // Method builderCNCRS:(Lorg/w3c/dom/Document;)Lorg/w3c/dom/Element;
+       8: astore_3
+       9: aload_3
+      10: aload_2
+      11: aload_1
+      12: invokestatic  #194                // Method builderMessageHeaderV2:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/dto/CrsHeaderDto;)V
+      15: aload_3
+      16: aload_2
+      17: aload_0
+      18: invokestatic  #195                // Method buildPersonReportingGroupV2:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Ljava/util/List;)V
+      21: invokestatic  #196                // Method javax/xml/transform/TransformerFactory.newInstance:()Ljavax/xml/transform/TransformerFactory;
+      24: astore        4
+      26: aload         4
+      28: invokevirtual #197                // Method javax/xml/transform/TransformerFactory.newTransformer:()Ljavax/xml/transform/Transformer;
+      31: astore        5
+      33: aload         5
+      35: ldc           #199                // String indent
+      37: ldc           #200                // String yes
+      39: invokevirtual #201                // Method javax/xml/transform/Transformer.setOutputProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      42: aload         5
+      44: ldc           #202                // String encoding
+      46: ldc           #203                // String UTF-8
+      48: invokevirtual #201                // Method javax/xml/transform/Transformer.setOutputProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      51: new           #204                // class java/io/ByteArrayOutputStream
+      54: dup
+      55: invokespecial #205                // Method java/io/ByteArrayOutputStream."<init>":()V
+      58: astore        6
+      60: aload         5
+      62: new           #206                // class javax/xml/transform/dom/DOMSource
+      65: dup
+      66: aload_2
+      67: invokespecial #207                // Method javax/xml/transform/dom/DOMSource."<init>":(Lorg/w3c/dom/Node;)V
+      70: new           #208                // class javax/xml/transform/stream/StreamResult
+      73: dup
+      74: aload         6
+      76: invokespecial #209                // Method javax/xml/transform/stream/StreamResult."<init>":(Ljava/io/OutputStream;)V
+      79: invokevirtual #210                // Method javax/xml/transform/Transformer.transform:(Ljavax/xml/transform/Source;Ljavax/xml/transform/Result;)V
+      82: aload         6
+      84: ldc           #211                // String utf-8
+      86: invokevirtual #212                // Method java/io/ByteArrayOutputStream.toString:(Ljava/lang/String;)Ljava/lang/String;
+      89: astore        7
+      91: aload         6
+      93: invokevirtual #213                // Method java/io/ByteArrayOutputStream.close:()V
+      96: aload         7
+      98: areturn
+    LineNumberTable:
+      line 478: 0
+      line 479: 4
+      line 480: 9
+      line 481: 15
+      line 482: 21
+      line 484: 26
+      line 486: 33
+      line 487: 42
+      line 490: 51
+      line 492: 60
+      line 493: 82
+      line 495: 91
+      line 496: 96
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      99     0  data   Ljava/util/List;
+          0      99     1 header   Lpwc/tax/crs/cli/dto/CrsHeaderDto;
+          4      95     2 document   Lorg/w3c/dom/Document;
+          9      90     3 cncrs   Lorg/w3c/dom/Element;
+         26      73     4   tff   Ljavax/xml/transform/TransformerFactory;
+         33      66     5    tf   Ljavax/xml/transform/Transformer;
+         60      39     6 outputStream   Ljava/io/ByteArrayOutputStream;
+         91       8     7 docStr   Ljava/lang/String;
+
+  public static java.lang.String builderXml(pwc.tax.crs.cli.entity.CrsAccountInfo, pwc.tax.crs.cli.entity.CrsControllingPersonInfo) throws javax.xml.transform.TransformerException, java.io.IOException;
+    Code:
+       0: invokestatic  #192                // Method getDocument:()Lorg/w3c/dom/Document;
+       3: astore_2
+       4: aload_2
+       5: invokestatic  #193                // Method builderCNCRS:(Lorg/w3c/dom/Document;)Lorg/w3c/dom/Element;
+       8: astore_3
+       9: aload_3
+      10: aload_2
+      11: aload_0
+      12: invokestatic  #214                // Method builderMessageHeader:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/entity/CrsAccountInfo;)V
+      15: aload_3
+      16: aload_2
+      17: aload_0
+      18: aload_1
+      19: invokestatic  #215                // Method builderReportingGroup:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/entity/CrsAccountInfo;Lpwc/tax/crs/cli/entity/CrsControllingPersonInfo;)V
+      22: invokestatic  #196                // Method javax/xml/transform/TransformerFactory.newInstance:()Ljavax/xml/transform/TransformerFactory;
+      25: astore        4
+      27: aload         4
+      29: invokevirtual #197                // Method javax/xml/transform/TransformerFactory.newTransformer:()Ljavax/xml/transform/Transformer;
+      32: astore        5
+      34: aload         5
+      36: ldc           #199                // String indent
+      38: ldc           #200                // String yes
+      40: invokevirtual #201                // Method javax/xml/transform/Transformer.setOutputProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      43: new           #204                // class java/io/ByteArrayOutputStream
+      46: dup
+      47: invokespecial #205                // Method java/io/ByteArrayOutputStream."<init>":()V
+      50: astore        6
+      52: aload         5
+      54: new           #206                // class javax/xml/transform/dom/DOMSource
+      57: dup
+      58: aload_2
+      59: invokespecial #207                // Method javax/xml/transform/dom/DOMSource."<init>":(Lorg/w3c/dom/Node;)V
+      62: new           #208                // class javax/xml/transform/stream/StreamResult
+      65: dup
+      66: aload         6
+      68: invokespecial #209                // Method javax/xml/transform/stream/StreamResult."<init>":(Ljava/io/OutputStream;)V
+      71: invokevirtual #210                // Method javax/xml/transform/Transformer.transform:(Ljavax/xml/transform/Source;Ljavax/xml/transform/Result;)V
+      74: aload         6
+      76: invokevirtual #216                // Method java/lang/Object.toString:()Ljava/lang/String;
+      79: astore        7
+      81: aload         6
+      83: invokevirtual #217                // Method java/io/OutputStream.close:()V
+      86: aload         7
+      88: areturn
+    LineNumberTable:
+      line 501: 0
+      line 502: 4
+      line 503: 9
+      line 504: 15
+      line 505: 22
+      line 507: 27
+      line 509: 34
+      line 510: 43
+      line 512: 52
+      line 513: 74
+      line 514: 81
+      line 515: 86
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      89     0 crsAccountInfo   Lpwc/tax/crs/cli/entity/CrsAccountInfo;
+          0      89     1 crsControllingPersonInfo   Lpwc/tax/crs/cli/entity/CrsControllingPersonInfo;
+          4      85     2 document   Lorg/w3c/dom/Document;
+          9      80     3 cncrs   Lorg/w3c/dom/Element;
+         27      62     4   tff   Ljavax/xml/transform/TransformerFactory;
+         34      55     5    tf   Ljavax/xml/transform/Transformer;
+         52      37     6 outputStream   Ljava/io/OutputStream;
+         81       8     7 docStr   Ljava/lang/String;
+
+  public static void builderControllingPerson(org.w3c.dom.Element, org.w3c.dom.Document, pwc.tax.crs.cli.entity.CrsControllingPersonInfo);
+    Code:
+       0: aload_1
+       1: ldc           #218                // String cncrs:Name
+       3: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+       8: astore_3
+       9: aload_3
+      10: ldc           #95                 // String nameType
+      12: ldc           #96                 // String OECD202
+      14: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+      19: aload_1
+      20: ldc           #97                 // String stc:FirstName
+      22: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      27: astore        4
+      29: aload         4
+      31: aload_2
+      32: invokevirtual #219                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getFirstName:()Ljava/lang/String;
+      35: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      40: aload_1
+      41: ldc           #101                // String stc:LastName
+      43: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      48: astore        5
+      50: aload         5
+      52: aload_2
+      53: invokevirtual #220                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getLastName:()Ljava/lang/String;
+      56: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      61: aload_1
+      62: ldc           #103                // String stc:NameCN
+      64: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      69: astore        6
+      71: aload         6
+      73: aload_2
+      74: invokevirtual #221                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getNameCn:()Ljava/lang/String;
+      77: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      82: aload_1
+      83: ldc           #105                // String stc:NamePrefix
+      85: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      90: astore        7
+      92: aload         7
+      94: ldc           #100                // String
+      96: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     101: aload_1
+     102: ldc           #106                // String stc:PrecedingTitle
+     104: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     109: astore        8
+     111: aload         8
+     113: ldc           #100                // String
+     115: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     120: aload_1
+     121: ldc           #107                // String stc:Title
+     123: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     128: astore        9
+     130: aload         9
+     132: ldc           #100                // String
+     134: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     139: aload_1
+     140: ldc           #108                // String stc:GenerationIdentifier
+     142: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     147: astore        10
+     149: aload         10
+     151: ldc           #100                // String
+     153: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     158: aload_1
+     159: ldc           #109                // String stc:GeneralSuffix
+     161: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     166: astore        11
+     168: aload         11
+     170: ldc           #100                // String
+     172: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     177: aload_3
+     178: aload         4
+     180: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     185: pop
+     186: aload_3
+     187: aload         5
+     189: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     194: pop
+     195: aload_3
+     196: aload         6
+     198: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     203: pop
+     204: aload_3
+     205: aload         7
+     207: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     212: pop
+     213: aload_3
+     214: aload         8
+     216: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     221: pop
+     222: aload_3
+     223: aload         9
+     225: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     230: pop
+     231: aload_3
+     232: aload         10
+     234: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     239: pop
+     240: aload_3
+     241: aload         11
+     243: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     248: pop
+     249: aload_1
+     250: ldc           #222                // String cncrs:CtrlgPersonType
+     252: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     257: astore        12
+     259: aload         12
+     261: aload_2
+     262: invokevirtual #223                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getCtrlgPersonType:()Ljava/lang/String;
+     265: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     270: aload_0
+     271: aload_3
+     272: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     277: pop
+     278: aload_0
+     279: aload         12
+     281: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     286: pop
+     287: aload_1
+     288: ldc           #224                // String cncrs:Nationality
+     290: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     295: astore        13
+     297: aload         13
+     299: aload_2
+     300: invokevirtual #225                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getNationality:()Ljava/lang/String;
+     303: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     308: aload_1
+     309: ldc           #226                // String cncrs:Address
+     311: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     316: astore        14
+     318: new           #117                // class pwc/tax/crs/cli/dto/CrsAddressDto
+     321: dup
+     322: invokespecial #118                // Method pwc/tax/crs/cli/dto/CrsAddressDto."<init>":()V
+     325: astore        15
+     327: aload_2
+     328: aload         15
+     330: iconst_0
+     331: anewarray     #119                // class java/lang/String
+     334: invokestatic  #120                // Method cn/hutool/core/bean/BeanUtil.copyProperties:(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/String;)V
+     337: aload         14
+     339: aload_1
+     340: aload         15
+     342: invokestatic  #121                // Method builderAddress:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/dto/CrsAddressDto;)V
+     345: aload_2
+     346: invokevirtual #227                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode1:()Ljava/lang/String;
+     349: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     352: ifeq          385
+     355: aload_1
+     356: ldc           #228                // String cncrs:ResCountryCode
+     358: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     363: astore        16
+     365: aload         16
+     367: aload_2
+     368: invokevirtual #227                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode1:()Ljava/lang/String;
+     371: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     376: aload_0
+     377: aload         16
+     379: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     384: pop
+     385: aload_2
+     386: invokevirtual #229                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode2:()Ljava/lang/String;
+     389: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     392: ifeq          425
+     395: aload_1
+     396: ldc           #228                // String cncrs:ResCountryCode
+     398: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     403: astore        16
+     405: aload         16
+     407: aload_2
+     408: invokevirtual #229                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode2:()Ljava/lang/String;
+     411: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     416: aload_0
+     417: aload         16
+     419: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     424: pop
+     425: aload_2
+     426: invokevirtual #230                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode3:()Ljava/lang/String;
+     429: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     432: ifeq          465
+     435: aload_1
+     436: ldc           #228                // String cncrs:ResCountryCode
+     438: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     443: astore        16
+     445: aload         16
+     447: aload_2
+     448: invokevirtual #230                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode3:()Ljava/lang/String;
+     451: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     456: aload_0
+     457: aload         16
+     459: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     464: pop
+     465: aload_0
+     466: aload         13
+     468: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     473: pop
+     474: aload_2
+     475: invokevirtual #227                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode1:()Ljava/lang/String;
+     478: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     481: ifeq          538
+     484: aload_1
+     485: ldc           #231                // String cncrs:TIN
+     487: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     492: astore        16
+     494: aload         16
+     496: ldc           #132                // String issuedBy
+     498: aload_2
+     499: invokevirtual #227                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode1:()Ljava/lang/String;
+     502: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     507: aload         16
+     509: ldc           #133                // String inType
+     511: ldc           #134                // String TIN
+     513: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     518: aload         16
+     520: aload_2
+     521: invokevirtual #232                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getTin1:()Ljava/lang/String;
+     524: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     529: aload_0
+     530: aload         16
+     532: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     537: pop
+     538: aload_2
+     539: invokevirtual #229                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode2:()Ljava/lang/String;
+     542: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     545: ifeq          602
+     548: aload_1
+     549: ldc           #231                // String cncrs:TIN
+     551: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     556: astore        16
+     558: aload         16
+     560: ldc           #132                // String issuedBy
+     562: aload_2
+     563: invokevirtual #229                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode2:()Ljava/lang/String;
+     566: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     571: aload         16
+     573: ldc           #133                // String inType
+     575: ldc           #134                // String TIN
+     577: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     582: aload         16
+     584: aload_2
+     585: invokevirtual #233                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getTin2:()Ljava/lang/String;
+     588: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     593: aload_0
+     594: aload         16
+     596: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     601: pop
+     602: aload_2
+     603: invokevirtual #230                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode3:()Ljava/lang/String;
+     606: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     609: ifeq          666
+     612: aload_1
+     613: ldc           #231                // String cncrs:TIN
+     615: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     620: astore        16
+     622: aload         16
+     624: ldc           #132                // String issuedBy
+     626: aload_2
+     627: invokevirtual #230                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getResCountryCode3:()Ljava/lang/String;
+     630: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     635: aload         16
+     637: ldc           #133                // String inType
+     639: ldc           #134                // String TIN
+     641: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     646: aload         16
+     648: aload_2
+     649: invokevirtual #234                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getTin3:()Ljava/lang/String;
+     652: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     657: aload_0
+     658: aload         16
+     660: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     665: pop
+     666: aload_1
+     667: ldc           #235                // String cncrs:BirthInfo
+     669: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     674: astore        16
+     676: new           #143                // class pwc/tax/crs/cli/dto/CrsBirthdayDto
+     679: dup
+     680: invokespecial #144                // Method pwc/tax/crs/cli/dto/CrsBirthdayDto."<init>":()V
+     683: astore        17
+     685: aload_2
+     686: aload         17
+     688: iconst_0
+     689: anewarray     #119                // class java/lang/String
+     692: invokestatic  #120                // Method cn/hutool/core/bean/BeanUtil.copyProperties:(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/String;)V
+     695: aload         16
+     697: aload_1
+     698: aload         17
+     700: invokestatic  #145                // Method builderBirthInfo:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/dto/CrsBirthdayDto;)V
+     703: aload_0
+     704: aload         16
+     706: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     711: pop
+     712: aload_0
+     713: aload         14
+     715: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     720: pop
+     721: aload_2
+     722: invokevirtual #236                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getExplanation:()Ljava/lang/String;
+     725: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     728: ifeq          761
+     731: aload_1
+     732: ldc           #155                // String stc:Explanation
+     734: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     739: astore        18
+     741: aload         18
+     743: aload_2
+     744: invokevirtual #236                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo.getExplanation:()Ljava/lang/String;
+     747: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     752: aload_0
+     753: aload         18
+     755: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     760: pop
+     761: return
+    LineNumberTable:
+      line 520: 0
+      line 521: 9
+      line 522: 19
+      line 523: 29
+      line 526: 40
+      line 527: 50
+      line 528: 61
+      line 529: 71
+      line 530: 82
+      line 531: 92
+      line 532: 101
+      line 533: 111
+      line 534: 120
+      line 535: 130
+      line 536: 139
+      line 537: 149
+      line 538: 158
+      line 539: 168
+      line 540: 177
+      line 542: 186
+      line 543: 195
+      line 544: 204
+      line 545: 213
+      line 546: 222
+      line 547: 231
+      line 548: 240
+      line 549: 249
+      line 550: 259
+      line 551: 270
+      line 552: 278
+      line 554: 287
+      line 555: 297
+      line 558: 308
+      line 559: 318
+      line 560: 327
+      line 561: 337
+      line 565: 345
+      line 566: 355
+      line 567: 365
+      line 568: 376
+      line 571: 385
+      line 572: 395
+      line 573: 405
+      line 574: 416
+      line 577: 425
+      line 578: 435
+      line 579: 445
+      line 580: 456
+      line 582: 465
+      line 583: 474
+      line 584: 484
+      line 585: 494
+      line 586: 507
+      line 587: 518
+      line 588: 529
+      line 590: 538
+      line 591: 548
+      line 592: 558
+      line 593: 571
+      line 594: 582
+      line 595: 593
+      line 597: 602
+      line 598: 612
+      line 599: 622
+      line 600: 635
+      line 601: 646
+      line 602: 657
+      line 604: 666
+      line 605: 676
+      line 606: 685
+      line 607: 695
+      line 608: 703
+      line 611: 712
+      line 612: 721
+      line 613: 731
+      line 614: 741
+      line 615: 752
+      line 624: 761
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+        365      20    16 resCountryCode   Lorg/w3c/dom/Element;
+        405      20    16 resCountryCode   Lorg/w3c/dom/Element;
+        445      20    16 resCountryCode   Lorg/w3c/dom/Element;
+        494      44    16   tin   Lorg/w3c/dom/Element;
+        558      44    16   tin   Lorg/w3c/dom/Element;
+        622      44    16   tin   Lorg/w3c/dom/Element;
+        741      20    18 explanation   Lorg/w3c/dom/Element;
+          0     762     0 controllingPerson   Lorg/w3c/dom/Element;
+          0     762     1 document   Lorg/w3c/dom/Document;
+          0     762     2 crsControllingPersonInfo   Lpwc/tax/crs/cli/entity/CrsControllingPersonInfo;
+          9     753     3  name   Lorg/w3c/dom/Element;
+         29     733     4 firstName   Lorg/w3c/dom/Element;
+         50     712     5 lastName   Lorg/w3c/dom/Element;
+         71     691     6 nameCN   Lorg/w3c/dom/Element;
+         92     670     7 namePrefix   Lorg/w3c/dom/Element;
+        111     651     8 precedingTitle   Lorg/w3c/dom/Element;
+        130     632     9 title   Lorg/w3c/dom/Element;
+        149     613    10 generationIdentifier   Lorg/w3c/dom/Element;
+        168     594    11 generalSuffix   Lorg/w3c/dom/Element;
+        259     503    12 ctrlgPersonType   Lorg/w3c/dom/Element;
+        297     465    13 nationality   Lorg/w3c/dom/Element;
+        318     444    14 address   Lorg/w3c/dom/Element;
+        327     435    15 crsAddressDto   Lpwc/tax/crs/cli/dto/CrsAddressDto;
+        676      86    16 birthInfo   Lorg/w3c/dom/Element;
+        685      77    17 crsBirthdayDto   Lpwc/tax/crs/cli/dto/CrsBirthdayDto;
+
+  public static void builderBirthInfo(org.w3c.dom.Element, org.w3c.dom.Document, pwc.tax.crs.cli.dto.CrsBirthdayDto);
+    Code:
+       0: aload_1
+       1: ldc           #237                // String stc:BirthDate
+       3: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+       8: astore_3
+       9: aload_3
+      10: aload_2
+      11: invokevirtual #238                // Method pwc/tax/crs/cli/dto/CrsBirthdayDto.getBirthDate:()Ljava/lang/String;
+      14: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      19: aload_1
+      20: ldc           #239                // String stc:City
+      22: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      27: astore        4
+      29: aload         4
+      31: aload_2
+      32: invokevirtual #240                // Method pwc/tax/crs/cli/dto/CrsBirthdayDto.getBirthCity:()Ljava/lang/String;
+      35: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      40: aload_1
+      41: ldc           #241                // String stc:FormerCountryName
+      43: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      48: astore        5
+      50: aload         5
+      52: aload_2
+      53: invokevirtual #242                // Method pwc/tax/crs/cli/dto/CrsBirthdayDto.getBirthCountryName:()Ljava/lang/String;
+      56: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      61: aload_1
+      62: ldc           #243                // String stc:CountryInfo
+      64: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      69: astore        6
+      71: aload_1
+      72: ldc           #157                // String stc:CountryCode
+      74: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      79: astore        7
+      81: aload         7
+      83: aload_2
+      84: invokevirtual #244                // Method pwc/tax/crs/cli/dto/CrsBirthdayDto.getBirthCountryCode:()Ljava/lang/String;
+      87: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      92: aload         6
+      94: aload         7
+      96: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     101: pop
+     102: aload_0
+     103: aload_3
+     104: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     109: pop
+     110: aload_0
+     111: aload         4
+     113: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     118: pop
+     119: aload_2
+     120: invokevirtual #244                // Method pwc/tax/crs/cli/dto/CrsBirthdayDto.getBirthCountryCode:()Ljava/lang/String;
+     123: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     126: ifne          139
+     129: aload_2
+     130: invokevirtual #242                // Method pwc/tax/crs/cli/dto/CrsBirthdayDto.getBirthCountryName:()Ljava/lang/String;
+     133: invokestatic  #123                // Method org/apache/commons/lang3/StringUtils.isNotBlank:(Ljava/lang/CharSequence;)Z
+     136: ifeq          148
+     139: aload_0
+     140: aload         6
+     142: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     147: pop
+     148: return
+    LineNumberTable:
+      line 627: 0
+      line 628: 9
+      line 629: 19
+      line 630: 29
+      line 631: 40
+      line 632: 50
+      line 634: 61
+      line 635: 71
+      line 636: 81
+      line 637: 92
+      line 639: 102
+      line 640: 110
+      line 641: 119
+      line 642: 139
+      line 645: 148
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0     149     0 birthInfo   Lorg/w3c/dom/Element;
+          0     149     1 document   Lorg/w3c/dom/Document;
+          0     149     2 crsBirthdayDto   Lpwc/tax/crs/cli/dto/CrsBirthdayDto;
+          9     140     3 birthDate   Lorg/w3c/dom/Element;
+         29     120     4  city   Lorg/w3c/dom/Element;
+         50      99     5 formerCountryName   Lorg/w3c/dom/Element;
+         71      78     6 countryInfo   Lorg/w3c/dom/Element;
+         81      68     7 countryCode   Lorg/w3c/dom/Element;
+
+  public static void main(java.lang.String[]) throws javax.xml.transform.TransformerException;
+    Code:
+       0: return
+    LineNumberTable:
+      line 670: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       1     0  args   [Ljava/lang/String;
+
+  public static java.lang.String formatSn(int, int);
+    Code:
+       0: new           #43                 // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #44                 // Method java/lang/StringBuilder."<init>":()V
+       7: astore_2
+       8: aload_2
+       9: iload_0
+      10: invokevirtual #245                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      13: pop
+      14: aload_2
+      15: invokevirtual #246                // Method java/lang/StringBuilder.length:()I
+      18: iload_1
+      19: if_icmpge     33
+      22: aload_2
+      23: iconst_0
+      24: ldc           #48                 // String 0
+      26: invokevirtual #247                // Method java/lang/StringBuilder.insert:(ILjava/lang/String;)Ljava/lang/StringBuilder;
+      29: pop
+      30: goto          14
+      33: aload_2
+      34: invokevirtual #50                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      37: areturn
+    LineNumberTable:
+      line 673: 0
+      line 674: 8
+      line 675: 14
+      line 676: 22
+      line 678: 33
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      38     0    sn   I
+          0      38     1   len   I
+          8      30     2   res   Ljava/lang/StringBuilder;
+
+  public static java.lang.String roundToTwoDecimalPlaces(java.lang.String);
+    Code:
+       0: new           #248                // class java/math/BigDecimal
+       3: dup
+       4: aload_0
+       5: invokespecial #249                // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+       8: astore_1
+       9: aload_1
+      10: iconst_2
+      11: getstatic     #250                // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+      14: invokevirtual #251                // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+      17: astore_2
+      18: aload_2
+      19: invokevirtual #252                // Method java/math/BigDecimal.toString:()Ljava/lang/String;
+      22: areturn
+    LineNumberTable:
+      line 683: 0
+      line 686: 9
+      line 689: 18
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      23     0 numberString   Ljava/lang/String;
+          9      14     1 number   Ljava/math/BigDecimal;
+         18       5     2 roundedNumber   Ljava/math/BigDecimal;
+
+  public static void builderMessageHeaderV2(org.w3c.dom.Element, org.w3c.dom.Document, pwc.tax.crs.cli.dto.CrsHeaderDto);
+    Code:
+       0: aload_1
+       1: ldc           #16                 // String cncrs:MessageHeader
+       3: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+       8: astore_3
+       9: aload_1
+      10: ldc           #17                 // String cncrs:ReportingID
+      12: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      17: astore        4
+      19: aload_1
+      20: ldc           #18                 // String cncrs:FIID
+      22: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      27: astore        5
+      29: aload_1
+      30: ldc           #19                 // String cncrs:ReportingType
+      32: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      37: astore        6
+      39: aload_1
+      40: ldc           #20                 // String cncrs:MessageRefId
+      42: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      47: astore        7
+      49: aload_1
+      50: ldc           #21                 // String cncrs:ReportingPeriod
+      52: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      57: astore        8
+      59: aload_1
+      60: ldc           #22                 // String cncrs:MessageTypeIndic
+      62: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      67: astore        9
+      69: aload_1
+      70: ldc           #23                 // String cncrs:Tmstp
+      72: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      77: astore        10
+      79: aload         4
+      81: aload_2
+      82: invokevirtual #253                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getReportingId:()Ljava/lang/String;
+      85: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+      90: aload         5
+      92: aload_2
+      93: invokevirtual #254                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getFiid:()Ljava/lang/String;
+      96: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     101: aload         6
+     103: aload_2
+     104: invokevirtual #255                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getReportingType:()Ljava/lang/String;
+     107: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     112: aload         7
+     114: aload_2
+     115: invokevirtual #256                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getMessageRefId:()Ljava/lang/String;
+     118: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     123: aload         8
+     125: aload_2
+     126: invokevirtual #257                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getReportingPeriod:()Ljava/lang/String;
+     129: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     134: aload         9
+     136: aload_2
+     137: invokevirtual #258                // Method pwc/tax/crs/cli/dto/CrsHeaderDto.getMessageTypeIndic:()Ljava/lang/String;
+     140: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     145: new           #31                 // class java/text/SimpleDateFormat
+     148: dup
+     149: ldc           #32                 // String yyyy-MM-dd\'T\'HH:mm:ss
+     151: invokespecial #33                 // Method java/text/SimpleDateFormat."<init>":(Ljava/lang/String;)V
+     154: astore        11
+     156: aload         10
+     158: aload         11
+     160: new           #34                 // class java/util/Date
+     163: dup
+     164: invokespecial #35                 // Method java/util/Date."<init>":()V
+     167: invokevirtual #36                 // Method java/text/SimpleDateFormat.format:(Ljava/util/Date;)Ljava/lang/String;
+     170: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     175: aload_3
+     176: aload         4
+     178: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     183: pop
+     184: aload_3
+     185: aload         5
+     187: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     192: pop
+     193: aload_3
+     194: aload         6
+     196: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     201: pop
+     202: aload_3
+     203: aload         7
+     205: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     210: pop
+     211: aload_3
+     212: aload         8
+     214: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     219: pop
+     220: aload_3
+     221: aload         9
+     223: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     228: pop
+     229: aload_3
+     230: aload         10
+     232: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     237: pop
+     238: aload_0
+     239: aload_3
+     240: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     245: pop
+     246: return
+    LineNumberTable:
+      line 693: 0
+      line 694: 9
+      line 695: 19
+      line 696: 29
+      line 697: 39
+      line 698: 49
+      line 699: 59
+      line 700: 69
+      line 702: 79
+      line 703: 90
+      line 704: 101
+      line 706: 112
+      line 707: 123
+      line 708: 134
+      line 709: 145
+      line 710: 156
+      line 712: 175
+      line 713: 184
+      line 714: 193
+      line 715: 202
+      line 716: 211
+      line 717: 220
+      line 718: 229
+      line 720: 238
+      line 721: 246
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0     247     0 cncrs   Lorg/w3c/dom/Element;
+          0     247     1 document   Lorg/w3c/dom/Document;
+          0     247     2 header   Lpwc/tax/crs/cli/dto/CrsHeaderDto;
+          9     238     3 messageHeader   Lorg/w3c/dom/Element;
+         19     228     4 reportingId   Lorg/w3c/dom/Element;
+         29     218     5  fiId   Lorg/w3c/dom/Element;
+         39     208     6 reportingType   Lorg/w3c/dom/Element;
+         49     198     7 messageRefId   Lorg/w3c/dom/Element;
+         59     188     8 reportingPeriod   Lorg/w3c/dom/Element;
+         69     178     9 messageTypeIndic   Lorg/w3c/dom/Element;
+         79     168    10 tmstp   Lorg/w3c/dom/Element;
+        156      91    11 format   Ljava/text/SimpleDateFormat;
+
+  public static org.w3c.dom.Element buildAccountReport(pwc.tax.crs.cli.entity.CrsAccountInfo, org.w3c.dom.Document);
+    Code:
+       0: aload_1
+       1: ldc           #39                 // String cncrs:AccountReport
+       3: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+       8: astore_2
+       9: aload_1
+      10: ldc           #40                 // String cncrs:DocSpec
+      12: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      17: astore_3
+      18: aload_1
+      19: ldc           #41                 // String stc:DocRefId
+      21: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      26: astore        4
+      28: aload_1
+      29: ldc           #42                 // String stc:DocTypeIndic
+      31: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+      36: astore        5
+      38: invokestatic  #259                // Method pwc/tax/crs/cli/utils/RandomNumberUtil.generateUniqueRandomNumber:()I
+      41: istore        6
+      43: aload         4
+      45: new           #43                 // class java/lang/StringBuilder
+      48: dup
+      49: invokespecial #44                 // Method java/lang/StringBuilder."<init>":()V
+      52: ldc           #45                 // String CN
+      54: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      57: aload_0
+      58: invokevirtual #29                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getReportingPeriod:()Ljava/lang/String;
+      61: iconst_0
+      62: iconst_4
+      63: invokevirtual #47                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+      66: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      69: aload_0
+      70: invokevirtual #26                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getFiid:()Ljava/lang/String;
+      73: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      76: ldc_w         #260                // String %09d
+      79: iconst_1
+      80: anewarray     #261                // class java/lang/Object
+      83: dup
+      84: iconst_0
+      85: iload         6
+      87: invokestatic  #262                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      90: aastore
+      91: invokestatic  #263                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      94: invokevirtual #46                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      97: invokevirtual #50                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     100: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     105: aload         5
+     107: ldc           #51                 // String R1
+     109: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     114: aload_3
+     115: aload         4
+     117: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     122: pop
+     123: aload_3
+     124: aload         5
+     126: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     131: pop
+     132: aload_1
+     133: ldc           #52                 // String cncrs:AccountNumber
+     135: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     140: astore        7
+     142: aload         7
+     144: aload_0
+     145: invokevirtual #53                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getAccountNumber:()Ljava/lang/String;
+     148: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     153: aload_1
+     154: ldc           #54                 // String cncrs:ClosedAccount
+     156: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     161: astore        8
+     163: aload         8
+     165: aload_0
+     166: invokevirtual #55                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getClosedAccount:()Ljava/lang/String;
+     169: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     174: aload_1
+     175: ldc           #56                 // String cncrs:DueDiligenceInd
+     177: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     182: astore        9
+     184: aload         9
+     186: aload_0
+     187: invokevirtual #57                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDueDiligenceInd:()Ljava/lang/String;
+     190: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     195: aload_1
+     196: ldc           #58                 // String cncrs:SelfCertification
+     198: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     203: astore        10
+     205: aload         10
+     207: aload_0
+     208: invokevirtual #59                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getSelfCertification:()Ljava/lang/String;
+     211: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     216: aload_1
+     217: ldc           #60                 // String cncrs:AccountBalance
+     219: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     224: astore        11
+     226: aload         11
+     228: ldc           #61                 // String currCode
+     230: aload_0
+     231: invokevirtual #62                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getBalanceCurrCode:()Ljava/lang/String;
+     234: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     239: aload         11
+     241: aload_0
+     242: invokevirtual #63                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getAccountBalance:()Ljava/lang/String;
+     245: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     250: aload_1
+     251: ldc           #64                 // String cncrs:AccountHolderType
+     253: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     258: astore        12
+     260: aload         12
+     262: aload_0
+     263: invokevirtual #65                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getAccountHolderType:()Ljava/lang/String;
+     266: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     271: aload_1
+     272: ldc           #66                 // String cncrs:OpeningFIName
+     274: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     279: astore        13
+     281: aload         13
+     283: aload_0
+     284: invokevirtual #67                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOpenningFiName:()Ljava/lang/String;
+     287: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     292: aload_2
+     293: aload_3
+     294: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     299: pop
+     300: aload_2
+     301: aload         7
+     303: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     308: pop
+     309: aload_2
+     310: aload         8
+     312: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     317: pop
+     318: aload_2
+     319: aload         9
+     321: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     326: pop
+     327: aload_2
+     328: aload         10
+     330: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     335: pop
+     336: aload_2
+     337: aload         11
+     339: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     344: pop
+     345: aload_2
+     346: aload         12
+     348: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     353: pop
+     354: aload_2
+     355: aload         13
+     357: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     362: pop
+     363: aload_0
+     364: invokevirtual #68                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDividend:()Ljava/lang/String;
+     367: ifnull        487
+     370: ldc           #48                 // String 0
+     372: aload_0
+     373: invokevirtual #68                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDividend:()Ljava/lang/String;
+     376: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     379: ifne          487
+     382: aload_0
+     383: invokevirtual #68                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDividend:()Ljava/lang/String;
+     386: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     389: ifne          487
+     392: aload_1
+     393: ldc           #71                 // String cncrs:Payment
+     395: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     400: astore        14
+     402: aload_1
+     403: ldc           #72                 // String cncrs:PaymentType
+     405: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     410: astore        15
+     412: aload         15
+     414: ldc           #73                 // String CRS501
+     416: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     421: aload_1
+     422: ldc           #74                 // String cncrs:PaymentAmnt
+     424: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     429: astore        16
+     431: aload         16
+     433: ldc           #61                 // String currCode
+     435: aload_0
+     436: invokevirtual #75                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDividendCurrCode:()Ljava/lang/String;
+     439: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     444: aload         16
+     446: aload_0
+     447: invokevirtual #68                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getDividend:()Ljava/lang/String;
+     450: invokestatic  #76                 // Method roundToTwoDecimalPlaces:(Ljava/lang/String;)Ljava/lang/String;
+     453: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     458: aload         14
+     460: aload         15
+     462: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     467: pop
+     468: aload         14
+     470: aload         16
+     472: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     477: pop
+     478: aload_2
+     479: aload         14
+     481: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     486: pop
+     487: aload_0
+     488: invokevirtual #77                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getInterest:()Ljava/lang/String;
+     491: ifnull        611
+     494: ldc           #48                 // String 0
+     496: aload_0
+     497: invokevirtual #77                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getInterest:()Ljava/lang/String;
+     500: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     503: ifne          611
+     506: aload_0
+     507: invokevirtual #77                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getInterest:()Ljava/lang/String;
+     510: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     513: ifne          611
+     516: aload_1
+     517: ldc           #71                 // String cncrs:Payment
+     519: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     524: astore        14
+     526: aload_1
+     527: ldc           #72                 // String cncrs:PaymentType
+     529: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     534: astore        15
+     536: aload         15
+     538: ldc           #78                 // String CRS502
+     540: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     545: aload_1
+     546: ldc           #74                 // String cncrs:PaymentAmnt
+     548: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     553: astore        16
+     555: aload         16
+     557: ldc           #61                 // String currCode
+     559: aload_0
+     560: invokevirtual #79                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getInterestCurrCode:()Ljava/lang/String;
+     563: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     568: aload         16
+     570: aload_0
+     571: invokevirtual #77                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getInterest:()Ljava/lang/String;
+     574: invokestatic  #76                 // Method roundToTwoDecimalPlaces:(Ljava/lang/String;)Ljava/lang/String;
+     577: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     582: aload         14
+     584: aload         15
+     586: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     591: pop
+     592: aload         14
+     594: aload         16
+     596: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     601: pop
+     602: aload_2
+     603: aload         14
+     605: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     610: pop
+     611: aload_0
+     612: invokevirtual #80                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getProceeds:()Ljava/lang/String;
+     615: ifnull        735
+     618: ldc           #48                 // String 0
+     620: aload_0
+     621: invokevirtual #80                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getProceeds:()Ljava/lang/String;
+     624: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     627: ifne          735
+     630: aload_0
+     631: invokevirtual #80                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getProceeds:()Ljava/lang/String;
+     634: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     637: ifne          735
+     640: aload_1
+     641: ldc           #71                 // String cncrs:Payment
+     643: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     648: astore        14
+     650: aload_1
+     651: ldc           #72                 // String cncrs:PaymentType
+     653: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     658: astore        15
+     660: aload         15
+     662: ldc           #81                 // String CRS503
+     664: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     669: aload_1
+     670: ldc           #74                 // String cncrs:PaymentAmnt
+     672: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     677: astore        16
+     679: aload         16
+     681: ldc           #61                 // String currCode
+     683: aload_0
+     684: invokevirtual #82                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getProceedsCurrCode:()Ljava/lang/String;
+     687: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     692: aload         16
+     694: aload_0
+     695: invokevirtual #80                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getProceeds:()Ljava/lang/String;
+     698: invokestatic  #76                 // Method roundToTwoDecimalPlaces:(Ljava/lang/String;)Ljava/lang/String;
+     701: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     706: aload         14
+     708: aload         15
+     710: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     715: pop
+     716: aload         14
+     718: aload         16
+     720: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     725: pop
+     726: aload_2
+     727: aload         14
+     729: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     734: pop
+     735: aload_0
+     736: invokevirtual #83                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOthers:()Ljava/lang/String;
+     739: ifnull        859
+     742: ldc           #48                 // String 0
+     744: aload_0
+     745: invokevirtual #83                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOthers:()Ljava/lang/String;
+     748: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     751: ifne          859
+     754: aload_0
+     755: invokevirtual #83                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOthers:()Ljava/lang/String;
+     758: invokevirtual #70                 // Method java/lang/String.isEmpty:()Z
+     761: ifne          859
+     764: aload_1
+     765: ldc           #71                 // String cncrs:Payment
+     767: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     772: astore        14
+     774: aload_1
+     775: ldc           #72                 // String cncrs:PaymentType
+     777: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     782: astore        15
+     784: aload         15
+     786: ldc           #84                 // String CRS504
+     788: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     793: aload_1
+     794: ldc           #74                 // String cncrs:PaymentAmnt
+     796: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     801: astore        16
+     803: aload         16
+     805: ldc           #61                 // String currCode
+     807: aload_0
+     808: invokevirtual #85                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOthersCurrCode:()Ljava/lang/String;
+     811: invokeinterface #10,  3           // InterfaceMethod org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V
+     816: aload         16
+     818: aload_0
+     819: invokevirtual #83                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getOthers:()Ljava/lang/String;
+     822: invokestatic  #76                 // Method roundToTwoDecimalPlaces:(Ljava/lang/String;)Ljava/lang/String;
+     825: invokeinterface #25,  2           // InterfaceMethod org/w3c/dom/Element.setTextContent:(Ljava/lang/String;)V
+     830: aload         14
+     832: aload         15
+     834: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     839: pop
+     840: aload         14
+     842: aload         16
+     844: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     849: pop
+     850: aload_2
+     851: aload         14
+     853: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     858: pop
+     859: aload_1
+     860: ldc           #86                 // String cncrs:AccountHolder
+     862: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     867: astore        14
+     869: ldc           #87                 // String CRS100
+     871: aload_0
+     872: invokevirtual #65                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getAccountHolderType:()Ljava/lang/String;
+     875: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     878: ifeq          891
+     881: aload         14
+     883: aload_1
+     884: aload_0
+     885: invokestatic  #88                 // Method builderAccountHolderIndividual:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/entity/CrsAccountInfo;)V
+     888: goto          898
+     891: aload         14
+     893: aload_1
+     894: aload_0
+     895: invokestatic  #89                 // Method builderAccountHolderOrg:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/entity/CrsAccountInfo;)V
+     898: aload_2
+     899: aload         14
+     901: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     906: pop
+     907: ldc           #90                 // String CRS101
+     909: aload_0
+     910: invokevirtual #65                 // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getAccountHolderType:()Ljava/lang/String;
+     913: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     916: ifeq          1001
+     919: aload_0
+     920: invokevirtual #264                // Method pwc/tax/crs/cli/entity/CrsAccountInfo.getControlPersons:()Ljava/util/List;
+     923: astore        15
+     925: aload         15
+     927: invokestatic  #265                // Method org/apache/commons/collections4/CollectionUtils.isNotEmpty:(Ljava/util/Collection;)Z
+     930: ifeq          1001
+     933: aload         15
+     935: invokeinterface #266,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     940: astore        16
+     942: aload         16
+     944: invokeinterface #267,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     949: ifeq          1001
+     952: aload         16
+     954: invokeinterface #268,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     959: checkcast     #269                // class pwc/tax/crs/cli/dto/CrsControllingPersonInfoDto
+     962: astore        17
+     964: aload_1
+     965: ldc           #91                 // String cncrs:ControllingPerson
+     967: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+     972: astore        18
+     974: aload         18
+     976: aload_1
+     977: new           #270                // class pwc/tax/crs/cli/entity/CrsControllingPersonInfo
+     980: dup
+     981: aload         17
+     983: invokespecial #271                // Method pwc/tax/crs/cli/entity/CrsControllingPersonInfo."<init>":(Lpwc/tax/crs/cli/dto/CrsControllingPersonInfoDto;)V
+     986: invokestatic  #92                 // Method builderControllingPerson:(Lorg/w3c/dom/Element;Lorg/w3c/dom/Document;Lpwc/tax/crs/cli/entity/CrsControllingPersonInfo;)V
+     989: aload_2
+     990: aload         18
+     992: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+     997: pop
+     998: goto          942
+    1001: aload_2
+    1002: areturn
+    LineNumberTable:
+      line 724: 0
+      line 727: 9
+      line 728: 18
+      line 729: 28
+      line 730: 38
+      line 732: 43
+      line 733: 87
+      line 732: 100
+      line 735: 105
+      line 736: 114
+      line 737: 123
+      line 739: 132
+      line 740: 142
+      line 742: 153
+      line 743: 163
+      line 745: 174
+      line 746: 184
+      line 748: 195
+      line 749: 205
+      line 751: 216
+      line 752: 226
+      line 753: 239
+      line 755: 250
+      line 756: 260
+      line 758: 271
+      line 759: 281
+      line 761: 292
+      line 762: 300
+      line 763: 309
+      line 764: 318
+      line 765: 327
+      line 766: 336
+      line 767: 345
+      line 768: 354
+      line 770: 363
+      line 771: 392
+      line 772: 402
+      line 773: 412
+      line 774: 421
+      line 775: 431
+      line 776: 444
+      line 777: 458
+      line 778: 468
+      line 779: 478
+      line 781: 487
+      line 782: 516
+      line 783: 526
+      line 784: 536
+      line 785: 545
+      line 786: 555
+      line 787: 568
+      line 788: 582
+      line 789: 592
+      line 790: 602
+      line 792: 611
+      line 793: 640
+      line 794: 650
+      line 795: 660
+      line 796: 669
+      line 797: 679
+      line 798: 692
+      line 799: 706
+      line 800: 716
+      line 801: 726
+      line 803: 735
+      line 804: 764
+      line 805: 774
+      line 806: 784
+      line 807: 793
+      line 808: 803
+      line 809: 816
+      line 810: 830
+      line 811: 840
+      line 812: 850
+      line 814: 859
+      line 815: 869
+      line 816: 881
+      line 818: 891
+      line 820: 898
+      line 821: 907
+      line 823: 919
+      line 824: 925
+      line 825: 933
+      line 826: 964
+      line 827: 974
+      line 828: 989
+      line 829: 998
+      line 834: 1001
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+        402      85    14 payment1   Lorg/w3c/dom/Element;
+        412      75    15 paymentType1   Lorg/w3c/dom/Element;
+        431      56    16 paymentAmnt1   Lorg/w3c/dom/Element;
+        526      85    14 payment2   Lorg/w3c/dom/Element;
+        536      75    15 paymentType2   Lorg/w3c/dom/Element;
+        555      56    16 paymentAmnt2   Lorg/w3c/dom/Element;
+        650      85    14 payment3   Lorg/w3c/dom/Element;
+        660      75    15 paymentType3   Lorg/w3c/dom/Element;
+        679      56    16 paymentAmnt3   Lorg/w3c/dom/Element;
+        774      85    14 payment4   Lorg/w3c/dom/Element;
+        784      75    15 paymentType4   Lorg/w3c/dom/Element;
+        803      56    16 paymentAmnt4   Lorg/w3c/dom/Element;
+        974      24    18 controllingPerson   Lorg/w3c/dom/Element;
+        964      34    17 controlPerson   Lpwc/tax/crs/cli/dto/CrsControllingPersonInfoDto;
+        925      76    15 controlPersons   Ljava/util/List;
+          0    1003     0 crsAccountInfo   Lpwc/tax/crs/cli/entity/CrsAccountInfo;
+          0    1003     1 document   Lorg/w3c/dom/Document;
+          9     994     2 accountReport   Lorg/w3c/dom/Element;
+         18     985     3 docSpec   Lorg/w3c/dom/Element;
+         28     975     4 docRefId   Lorg/w3c/dom/Element;
+         38     965     5 docTypeIndic   Lorg/w3c/dom/Element;
+         43     960     6 randomNumber   I
+        142     861     7 accountNumber   Lorg/w3c/dom/Element;
+        163     840     8 closedAccount   Lorg/w3c/dom/Element;
+        184     819     9 dueDiligenceInd   Lorg/w3c/dom/Element;
+        205     798    10 selfCertification   Lorg/w3c/dom/Element;
+        226     777    11 accountBalance   Lorg/w3c/dom/Element;
+        260     743    12 accountHolderType   Lorg/w3c/dom/Element;
+        281     722    13 openingFIName   Lorg/w3c/dom/Element;
+        869     134    14 accountHolder   Lorg/w3c/dom/Element;
+
+  public static void buildPersonReportingGroupV2(org.w3c.dom.Element, org.w3c.dom.Document, java.util.List<pwc.tax.crs.cli.entity.CrsAccountInfo>);
+    Code:
+       0: aload_1
+       1: ldc           #38                 // String cncrs:ReportingGroup
+       3: invokeinterface #6,  2            // InterfaceMethod org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;
+       8: astore_3
+       9: aload_0
+      10: aload_3
+      11: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+      16: pop
+      17: aload_2
+      18: invokeinterface #272,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+      23: aload_1
+      24: invokedynamic #273,  0            // InvokeDynamic #0:apply:(Lorg/w3c/dom/Document;)Ljava/util/function/Function;
+      29: invokeinterface #274,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      34: invokestatic  #275                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+      37: invokeinterface #276,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+      42: checkcast     #277                // class java/util/List
+      45: astore        4
+      47: aload         4
+      49: invokeinterface #266,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      54: astore        5
+      56: aload         5
+      58: invokeinterface #267,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      63: ifeq          90
+      66: aload         5
+      68: invokeinterface #268,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      73: checkcast     #278                // class org/w3c/dom/Element
+      76: astore        6
+      78: aload_3
+      79: aload         6
+      81: invokeinterface #37,  2           // InterfaceMethod org/w3c/dom/Element.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
+      86: pop
+      87: goto          56
+      90: return
+    LineNumberTable:
+      line 839: 0
+      line 840: 9
+      line 841: 17
+      line 842: 47
+      line 843: 78
+      line 844: 87
+      line 845: 90
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         78       9     6 accountReport   Lorg/w3c/dom/Element;
+          0      91     0 cncrs   Lorg/w3c/dom/Element;
+          0      91     1 document   Lorg/w3c/dom/Document;
+          0      91     2 crsAccountInfos   Ljava/util/List;
+          9      82     3 reportingGroup   Lorg/w3c/dom/Element;
+         47      44     4 accountReports   Ljava/util/List;
+
+  private static org.w3c.dom.Element lambda$buildPersonReportingGroupV2$0(org.w3c.dom.Document, pwc.tax.crs.cli.entity.CrsAccountInfo);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokestatic  #279                // Method buildAccountReport:(Lpwc/tax/crs/cli/entity/CrsAccountInfo;Lorg/w3c/dom/Document;)Lorg/w3c/dom/Element;
+       5: areturn
+    LineNumberTable:
+      line 841: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       6     0 document   Lorg/w3c/dom/Document;
+          0       6     1     c   Lpwc/tax/crs/cli/entity/CrsAccountInfo;
+
+  static {};
+    Code:
+       0: ldc           #8                  // class pwc/tax/crs/cli/utils/CRSXMLBuilderUtil
+       2: invokestatic  #280                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+       5: putstatic     #281                // Field log:Lorg/slf4j/Logger;
+       8: invokestatic  #282                // Method javax/xml/parsers/DocumentBuilderFactory.newInstance:()Ljavax/xml/parsers/DocumentBuilderFactory;
+      11: putstatic     #283                // Field factory:Ljavax/xml/parsers/DocumentBuilderFactory;
+      14: getstatic     #283                // Field factory:Ljavax/xml/parsers/DocumentBuilderFactory;
+      17: invokevirtual #284                // Method javax/xml/parsers/DocumentBuilderFactory.newDocumentBuilder:()Ljavax/xml/parsers/DocumentBuilder;
+      20: putstatic     #2                  // Field builder:Ljavax/xml/parsers/DocumentBuilder;
+      23: goto          31
+      26: astore_0
+      27: aload_0
+      28: invokevirtual #286                // Method javax/xml/parsers/ParserConfigurationException.printStackTrace:()V
+      31: return
+    Exception table:
+       from    to  target type
+          14    23    26   Class javax/xml/parsers/ParserConfigurationException
+    LineNumberTable:
+      line 30: 0
+      line 43: 8
+      line 45: 14
+      line 48: 23
+      line 46: 26
+      line 47: 27
+      line 49: 31
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         27       4     0     e   Ljavax/xml/parsers/ParserConfigurationException;
+}

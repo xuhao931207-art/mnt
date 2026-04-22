@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workbook>
+    <worksheet name="Sheet1">
+        <section startRow="0" endRow="2"/>
+        <loop startRow="3" endRow="3" items="crsFundPossessorInfoDtoList" var="dto"
+              varType="pwc.tax.crs.cli.dto.CrsFundPossessorInfoExcelDto">
+            <section startRow="3" endRow="3">
+                <mapping row="3" col="1">dto.name</mapping>
+                <mapping row="3" col="2">dto.orgType</mapping>
+                <mapping row="3" col="3">dto.investmentOrgType</mapping>
+                <mapping row="3" col="4">dto.isImplementCrs</mapping>
+                <mapping row="3" col="5">dto.nonfinancialInstitutionType</mapping>
+                <mapping row="3" col="6">dto.taxResidencyType</mapping>
+                <mapping row="3" col="7">dto.controllingPersonTaxResidencyType</mapping>
+                <mapping row="3" col="11">dto.controllingPerson</mapping>
+                <mapping row="3" col="13">dto.isIdentityDocument</mapping>
+                <mapping row="3" col="14">dto.isExistIssue</mapping>
+            </section>
+            <loopbreakcondition>
+                <rowcheck offset="0">
+                    <cellcheck offset="0"></cellcheck>
+                </rowcheck>
+            </loopbreakcondition>
+        </loop>
+    </worksheet>
+</workbook>
